@@ -4,6 +4,16 @@
 
 ---
 
+## 2027-01-01 · Wave 14：`PROTOCOL v2.2` 100% 闭环与五款单品高频愉悦升级
+
+- **素序工作台（Personal Workbench）**：正式注册 `suworkbench://` 入站 URL 协议（`home` / `project` / `ticket` / `folio`，零额外依赖、严格白名单校验与冷启动缓冲分发）；新增三态「跟随系统 / 素瓷浅色 / 墨砚深色」外观开关并双向同步 `suite.appearance.changed`，五款应用彻底实现全系一致换肤。
+- **素时账本（ActivityLogger）**：升级总览「项目投入分布」卡片（松烟青占比进度条、当前工作台项目徽章、点击直跳时间轴下钻与一键预填「+ 记一笔」）；补齐冷启动工作台快照预加载与 `writer`/`office` 套餐自动开启只读快照。
+- **墨写（MarkWrite）**：接入 `project.activated` 广播——仅当工作台目录包含 `.md`/`.txt` 文稿且不同于当前目录时，在侧栏顶部轻柔提示「切到此目录」，绝不强切或打断正在写的草稿。
+- **CalendarTodo**：今日页新增项目感知一键「快速专注 15 / 25 / 45 分」胶囊条（无需先建待办即可开番茄钟并自动归属当前工作台项目）；活动项目条支持点击直达 `suworkbench://project`；`widget-snapshot.json` 严格落盘 `0o700`/`0o600` 权限。
+- **ClipStack**：`⌥Space` 快速粘贴面板新增一行「全部 / 信息卡 / 截图 / 收藏」高频筛选条（空信息卡一键导入示例卡）；活动项目条支持点击直达 `suworkbench://project`；修复后台 URL 冷启动误弹主窗口，并统一 `widget-snapshot.json` 为 `0o700`/`0o600` 权限。
+
+---
+
 ## 2027-01-01 · Wave 11–13 全域项目上下文联动、零权限热力图与双语信任体系
 
 - **全域项目上下文广播（`com.wanglinwuying.suite.project.activated`）正式全量打通**：

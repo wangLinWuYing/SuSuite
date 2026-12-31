@@ -18,16 +18,14 @@
 
 ## 1. URL Scheme 矩阵（点对点动作调用）
 
-### 1.1 `suworkbench://`（入站路由 · 规划中；出站与实时广播已全量上线）
-> 说明：素序工作台现已正式上线**出站联动**（`open_suite_url` 直达四款原生助手）、**只读汇总**（`read_suite_digest` 汇总素时账本与墨写脱敏摘要至七日作品集）、**脱敏快照**（`com.wanglinwuying.personal-workbench/widget-snapshot.json`）以及**实时项目切换广播**（`com.wanglinwuying.suite.project.activated` 已全量打通 ActivityLogger / ClipStack / CalendarTodo）；下方 `suworkbench://` 外部入站 URL 路由作为后续迭代能力预留。
+### 1.1 `suworkbench://`（全量上线 · 零外部依赖）
+> 说明：素序工作台现已完整上线**双向本地协议**：出站联动（`open_suite_url`）、入站深链（`suworkbench://home` / `project` / `ticket` / `folio`，由 `Info.plist` 注册并经 Tauri 2 `RunEvent::Opened` 严格白名单校验与冷启动缓冲分发）、只读生态摘要（`read_suite_digest`）、`0o600` 脱敏快照（`com.wanglinwuying.personal-workbench/widget-snapshot.json`）、实时项目切换广播（`project.activated`）以及五应用统一外观同步（`appearance.changed`）。
 | URL | 说明 | 参数 |
 | --- | --- | --- |
 | `suworkbench://home` | 打开并前置素序工作台首页 | 无 |
-| `suworkbench://project?id=<id>&name=<name>` | 切换到指定项目首页（不自动启动外部应用） | `id` 或 `name`（二选一） |
-| `suworkbench://resume?id=<id>` | 触发指定项目的「继续工作」流程 | `id`（必填） |
+| `suworkbench://project?id=<id>&name=<name>` | 切换到指定项目首页（不自动启动外部应用） | `id` 或 `name`（至少一个） |
 | `suworkbench://ticket?id=<id>` | 打开指定项目的「下一站」待办车票 | `id`（可选，默认当前项目） |
 | `suworkbench://folio` | 打开「七日作品集」选编视图 | 无 |
-| `suworkbench://note?project=<name>&text=<content>` | 打开快速笔记并预填项目与正文 | `project`、`text`（均可选） |
 
 ### 1.2 `clipstack://`
 | URL | 说明 | 参数 |
@@ -74,7 +72,7 @@
 
 | 通知名称 | 发送方 | 接收方与行为（均为用户可控开关） | `userInfo` 字段 |
 | --- | --- | --- | --- |
-| `com.wanglinwuying.suite.project.activated` | **素序工作台**（已上线） | ActivityLogger（自动关联当前项目标签、预填「快速记一笔」并归属未命名专注段）<br/>ClipStack（顶部轻提示条，一键跳转同名信息卡分组或筛选相关素材）<br/>CalendarTodo（今日页展示活动项目轻提示条，一键新建 `[项目名]` 待办） | `projectId: String`, `projectName: String`, `rootPath: String`, `source: "PersonalWorkbench"` |
+| `com.wanglinwuying.suite.project.activated` | **素序工作台**（已上线） | ActivityLogger（自动关联当前项目标签、项目投入分布卡片下钻、预填「快速记一笔」并归属未命名专注段）<br/>ClipStack（顶部轻提示条，一键跳转同名信息卡分组或筛选相关素材）<br/>CalendarTodo（今日页展示活动项目轻提示条，一键新建 `[项目名]` 待办与一键项目专注）<br/>MarkWrite（仅当工作台目录含 `.md`/`.txt` 文稿时在侧栏轻提示「切到此目录」，绝不打断正在编辑的草稿） | `projectId: String`, `projectName: String`, `rootPath: String`, `source: "PersonalWorkbench"` |
 | `com.wanglinwuying.suite.focus.started` | CalendarTodo | MarkWrite（可选进入专注模式）<br/>ClipStack（可选静音暂停） | `project: String`, `minutes: Int`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.focus.ended` | CalendarTodo | ActivityLogger（将已完成专注段记入项目时间账本）<br/>MarkWrite（可选退出联动专注） | `project: String`, `elapsedSeconds: Int`, `completed: Bool`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.meeting.starting` | CalendarTodo（支持「护盾入会」一键触发） | ClipStack（自动开启隐身暂停，防止共享屏幕暴露剪贴板）；CalendarTodo 本身同步在会议期间临时屏蔽边缘滑出 | `title: String`, `minutesUntilStart: Int`, `durationMinutes: Int`, `source: "CalendarTodo"` |
