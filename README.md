@@ -41,10 +41,11 @@
 由于当前未购置商业开发者签名，macOS 首次打开可能提示「无法验证开发者」。在「应用程序」文件夹中**右键点击应用图标 → 选择「打开」**确认一次，之后即可正常双击启动。
 
 <details>
-<summary>开发者通道：通过 Homebrew 安装四款 Swift 原生应用</summary>
+<summary>开发者通道：通过 Homebrew 安装素序 1 + 4 全套应用</summary>
 
 ```bash
 brew tap wangLinWuYing/tap
+brew install --cask wangLinWuYing/tap/personal-workbench
 brew install --cask wangLinWuYing/tap/clipstack
 brew install --cask wangLinWuYing/tap/calendartodo
 brew install --cask wangLinWuYing/tap/markwrite

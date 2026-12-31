@@ -1376,11 +1376,12 @@
 
         <details class="dev-channel">
           <summary>
-            <span data-i18n="dev_summary">开发者通道：使用 Homebrew 一次安装四款原生 Swift 应用</span>
+            <span data-i18n="dev_summary">开发者通道：使用 Homebrew 一次安装素序 1 + 4 全套应用</span>
             <span style="color: var(--ink-3); font-size: 13px;">展开命令</span>
           </summary>
           <div class="dev-code-wrap">
             <pre class="dev-code" id="brewCode">brew tap wangLinWuYing/tap
+brew install --cask wangLinWuYing/tap/personal-workbench
 brew install --cask wangLinWuYing/tap/clipstack
 brew install --cask wangLinWuYing/tap/calendartodo
 brew install --cask wangLinWuYing/tap/markwrite
@@ -1398,7 +1399,7 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       <div class="footer-links">
         <a href="https://github.com/wangLinWuYing/SuSuite" target="_blank" rel="noopener">总览仓库</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/DESIGN.md" target="_blank" rel="noopener">设计规范</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2.1</a>
         <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener">GitHub 主页</a>
       </div>
     </div>
@@ -1444,24 +1445,24 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         comp_sub: "全部采用 Swift 为 macOS 原生编写，启动快、占内存极小。你可以只装最需要的那一款，也可以装齐后让它们自然配合。",
         cs_role: "剪贴板历史 · 截图提字 · 打码美化",
         cs_desc: "刚复制的文字、图片、链接再也不会被下一次复制顶掉。截图自动离线识别中英文文字，发给同事或朋友前顺手打码、裁剪或一键美化。",
-        cs_b1: "文字、截图、网页链接、文件按时间自动归档，搜索秒出",
-        cs_b2: "常用信息卡一键填地址、发票抬头与高频回复；敏感内容可用 Touch ID 上锁",
-        cs_b3: "自动跳过密码管理器，开会共享屏幕时可一键隐身暂停记录",
+        cs_b1: "列表与卡片流双视图切换，文字、截图、网页与文件按时间自动归档，搜索秒出",
+        cs_b2: "截图支持马赛克打码、朱砂红框与编号步骤圈 ①②③，附四款矿物釉一键美化",
+        cs_b3: "常用信息卡内置日常模板并支持 iCloud 素序目录同步，敏感内容可用 Touch ID 上锁",
         ct_role: "屏幕贴边日程 · 待办 · 专注番茄钟",
         ct_desc: "鼠标滑到屏幕边缘就能看今天的日程与待办，不用切出当前窗口。直接读写系统日历与提醒事项，Mac 上写完，iPhone 和手表自动同步。",
-        ct_b1: "打一句「明早9点半 交方案」自动设好提醒与重复，支持拖拽改期",
-        ct_b2: "会前 1–5 分钟顶部轻提醒，点一下直接进腾讯会议、飞书或 Zoom",
-        ct_b3: "内置番茄钟与本机合成雨声白噪音，配桌面交互小组件随手勾选",
+        ct_b1: "内置中国农历、二十四节气、2025–2027 法定节假日「休/班」角标与节日倒数日",
+        ct_b2: "打一句「明早9点半 交方案」自动设好提醒，会前轻提醒一键直达腾讯会议、飞书或 Zoom",
+        ct_b3: "内置番茄钟、四档本机合成氛围音（细雨/林风/炉火/书房）与「素瓷日签」桌面小组件",
         mw_role: "中文长文 · 写书 · 排版交稿",
         mw_desc: "把一整本书、毕业论文或系列文章放进一个本地文件夹。左侧按卷章整理，中间专注写字，右侧实时看排版，定稿后直接出电子书或发稿文件。",
-        mw_b1: "稿件就是普通本地文件，用访达就能整理、云盘同步和备份，不怕锁死在某个平台",
-        mw_b2: "整本书跨章搜人名与伏笔，停笔自动存恢复草稿，意外退出也能找回",
-        mw_b3: "单篇导出 Word、A4 PDF 与 HTML，整书勾选正文一键合成 EPUB 电子书",
+        mw_b1: "轻排版工具栏零语法写作，侧栏内置人物/设定/灵感资料卡，并带零 Git「章节时光机」快照",
+        mw_b2: "一键复制微信公众号/知乎内联排版，支持素瓷长图文与小红书 3:4 自动分页组图 PNG 导出",
+        mw_b3: "单篇导出 Word、A4 PDF 与 HTML，整书一键合成四色矿物釉封面 EPUB 电子书",
         al_role: "不联网的时间账本 · 专注节律 · 52 周热力图",
         al_desc: "常驻菜单栏，安静记录每天的时间花在哪些事情上、什么时候最专注。所有记录只存在本机并用钥匙串加密，不上传服务器、不记录你打过的具体文字。",
-        al_b1: "按日、周、月、年查看活跃时段与专注块，附 52 周年度热力图",
-        al_b2: "自动识别开发、写作、沟通、浏览等分类节奏，支持手动记一笔项目用时",
-        al_b3: "每周静默呈上一张上周节奏回顾，不弹推送打扰，支持加密备份换机迁移",
+        al_b1: "默认免高危权限记录专注时长与 52 周热力图，配克制的每日专注目标细进度条",
+        al_b2: "任意日/周/月/年周期一键导出 1080×1350 素瓷专注明信片 PNG",
+        al_b3: "可选本机 Ollama / DeepSeek / Kimi 脱敏温和周复盘，支持一键加密备份至 iCloud 素序目录",
         btn_download_app: "下载安装包",
         day_heading: "装在一起时，一天是这样串起来的",
         day_sub: "没有复杂的配置，也不需要额外装后台管家。所有配合都在本机悄悄完成，每项联动都能随时开关。",
@@ -1478,16 +1479,16 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         dl_heading: "按需挑选，免费下载",
         dl_sub: "挑你最需要的一款开始，把下载好的应用拖进「应用程序」文件夹就能用。",
         dl_wb: "按项目收拢文件夹、资料、窗口布局与七日作品集",
-        dl_cs: "剪贴板历史、截图识字、打码美化与常用信息卡",
-        dl_ct: "屏幕边缘日程待办、会前提醒、雨声番茄钟与小组件",
-        dl_mw: "本地文件夹长文写作、跨章检索与 Word / PDF / EPUB 导出",
-        dl_al: "不联网的时间账本、专注块识别与 52 周热力图",
+        dl_cs: "剪贴板列表/卡片流、截图识字、编号打码美化与常用信息卡",
+        dl_ct: "贴边日程待办、农历节气「休/班」、四档氛围音与素瓷日签小组件",
+        dl_mw: "本地长文写书、资料卡与时光机、公众号排版、小红书切图与四色封面 EPUB",
+        dl_al: "不联网的时间账本、每日专注目标、素瓷明信片与脱敏温和周复盘",
         btn_download_short: "前往下载",
         tip1_t: "首次打开遇到系统提示怎么办？",
         tip1_d: "因为是个人免费开源软件、暂未购置商业证书，首次双击可能提示「无法验证开发者」。打开「应用程序」文件夹，右键点击应用图标 → 选择「打开」确认一次即可，以后都能直接双击使用。",
         tip2_t: "找不到下载或想提建议？",
         tip2_d: "任意一款应用遇到卡顿、界面不顺手或想要新功能，都可以直接在对应的 GitHub 仓库提 Issue。我们会持续免费更新。",
-        dev_summary: "开发者通道：使用 Homebrew 一次安装四款原生 Swift 应用",
+        dev_summary: "开发者通道：使用 Homebrew 一次安装素序 1 + 4 全套应用",
         btn_copy: "复制命令",
         btn_copied: "已复制"
       },
@@ -1529,24 +1530,24 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         comp_sub: "Built natively in Swift for macOS with zero third-party dependencies. Start with whichever one helps today.",
         cs_role: "Clipboard History · Offline OCR · Redact & Polish",
         cs_desc: "Never lose copied text, images, or links again. Extract text from screenshots offline, blur private details, and paste reusable info cards in one click.",
-        cs_b1: "Organizes text, images, links, and files chronologically with instant search",
-        cs_b2: "Info cards for addresses and replies; Touch ID vault for sensitive items",
-        cs_b3: "Skips password managers and pauses automatically during meetings",
+        cs_b1: "List and card-grid views organize text, screenshots, links, and files chronologically",
+        cs_b2: "Screenshot editor with mosaic redaction, vermilion boxes, numbered step badges, and 4 porcelain frames",
+        cs_b3: "Starter info cards with iCloud folder sync, Touch ID vault, and auto-incognito during meetings",
         ct_role: "Edge Sidebar · Calendar & Todos · Focus Timer",
         ct_desc: "Slide to the screen edge to check today's schedule without switching apps. Syncs natively with Apple Calendar and Reminders across Mac and iPhone.",
-        ct_b1: "Natural-language entry for dates and repeats, plus drag-to-reschedule timeline",
-        ct_b2: "Pre-meeting floating alert with one-click join for major meeting links",
-        ct_b3: "Pomodoro timer with synthesized rain noise and interactive desktop widgets",
+        ct_b1: "Built-in lunar calendar, 24 solar terms, statutory holiday badges, and festival countdowns",
+        ct_b2: "Natural-language entry plus pre-meeting floating alerts with one-click meeting join",
+        ct_b3: "Pomodoro timer, 4 synthesized soundscapes, gentle chime, and porcelain daily-card widgets",
         mw_role: "Long-Form Writing · Chapters · Book Export",
         mw_desc: "Keep an entire book, thesis, or essay series in a plain local folder. Organize volumes on the left, write cleanly in the middle, preview live on the right.",
-        mw_b1: "Plain local Markdown files you can back up or sync with any cloud drive",
-        mw_b2: "Search characters and threads across chapters with automatic crash recovery",
-        mw_b3: "Export single pieces to Word, A4 PDF, or HTML, and full books to EPUB",
+        mw_b1: "Formatting toolbar, character/worldbuilding note cards, and local chapter snapshot time-machine",
+        mw_b2: "One-click inline WeChat/Zhihu HTML copy, porcelain share cards, and 3:4 carousel PNG export",
+        mw_b3: "Export single essays to Word, A4 PDF, or HTML, and full books to 4-glaze cover EPUB",
         al_role: "Offline Time Ledger · Focus Blocks · 52-Week Heatmap",
         al_desc: "Sits quietly in your menu bar to show where your time goes and when you focus best. Encrypted locally with your Mac keychain—never uploaded.",
-        al_b1: "Daily, weekly, monthly, and yearly focus rhythm with a 52-week heatmap",
-        al_b2: "Automatic focus blocks and category breakdown without reading typed content",
-        al_b3: "Quiet weekly reflection card and encrypted backup for moving machines",
+        al_b1: "Low-friction foreground focus ledger with a gentle daily goal bar and 52-week heatmap",
+        al_b2: "Export 1080×1350 porcelain focus postcards for any day, week, month, or year",
+        al_b3: "Optional desensitized weekly reflection via Ollama/DeepSeek/Kimi and iCloud encrypted backups",
         btn_download_app: "Download",
         day_heading: "How the five apps connect through a normal day",
         day_sub: "No cloud bridge, no extra background daemon. Local handoffs stay silent until you turn them on.",
@@ -1563,16 +1564,16 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         dl_heading: "Pick what you need, download free",
         dl_sub: "Start with one app or try the full 1 + 4 suite. Drag the app into Applications and open.",
         dl_wb: "Projects, cross-folder assets, window layouts, and seven-day portfolios",
-        dl_cs: "Clipboard history, offline OCR, screenshot redaction, and info cards",
-        dl_ct: "Screen-edge schedule, meeting alerts, rain-noise focus, and widgets",
-        dl_mw: "Folder-based long-form writing with Word, PDF, and EPUB export",
-        dl_al: "Encrypted offline time ledger, focus blocks, and 52-week heatmap",
+        dl_cs: "List/card-grid clipboard, offline OCR, numbered screenshot redaction & info cards",
+        dl_ct: "Edge schedule, lunar/solar terms, 4 soundscapes & porcelain daily-card widgets",
+        dl_mw: "Long-form writing, creator cards, time-machine, carousel PNGs & 4-glaze EPUB",
+        dl_al: "Offline time ledger, daily focus bar, porcelain postcards & opt-in reflections",
         btn_download_short: "Download",
         tip1_t: "First-time macOS prompt?",
         tip1_d: "Because these apps are free open-source builds without a commercial certificate, right-click the app in Applications and choose Open once. After that, double-click opens normally.",
         tip2_t: "Feedback or ideas?",
         tip2_d: "Open an issue on any repository on GitHub—bugs, rough edges, and everyday workflow suggestions are always welcome.",
-        dev_summary: "Developers: install the four Swift apps via Homebrew Tap",
+        dev_summary: "Developers: install the full 1 + 4 suite via Homebrew Tap",
         btn_copy: "Copy commands",
         btn_copied: "Copied"
       }
