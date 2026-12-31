@@ -18,8 +18,8 @@
 
 ## 1. URL Scheme 矩阵（点对点动作调用）
 
-### 1.1 `suworkbench://`（规划路由 · 随工作台下一阶段补全）
-> 说明：素序工作台当前已实现通过 `open_suite_url` 向四款原生助手单向发起联动（送稿至 `markwrite://append`、加待办至 `calendartodo://add`、开启专注 `calendartodo://focus`、暂停剪贴板 `clipstack://pause`、查看 `activitylogger://dashboard`）；下方 `suworkbench://` 入站路由与 `project.activated` 反向广播属于 v2.2 路线图约定，将在后续版本落地。
+### 1.1 `suworkbench://`（入站路由 · 规划中；出站与实时广播已全量上线）
+> 说明：素序工作台现已正式上线**出站联动**（`open_suite_url` 直达四款原生助手）、**只读汇总**（`read_suite_digest` 汇总素时账本与墨写脱敏摘要至七日作品集）、**脱敏快照**（`com.wanglinwuying.personal-workbench/widget-snapshot.json`）以及**实时项目切换广播**（`com.wanglinwuying.suite.project.activated` 已全量打通 ActivityLogger / ClipStack / CalendarTodo）；下方 `suworkbench://` 外部入站 URL 路由作为后续迭代能力预留。
 | URL | 说明 | 参数 |
 | --- | --- | --- |
 | `suworkbench://home` | 打开并前置素序工作台首页 | 无 |
@@ -74,7 +74,7 @@
 
 | 通知名称 | 发送方 | 接收方与行为（均为用户可控开关） | `userInfo` 字段 |
 | --- | --- | --- | --- |
-| `com.wanglinwuying.suite.project.activated` | **素序工作台**（v2 新增） | ActivityLogger（自动关联当前项目标签）<br/>ClipStack（可选高亮同名信息卡分组） | `projectId: String`, `projectName: String`, `rootPath: String`, `source: "PersonalWorkbench"` |
+| `com.wanglinwuying.suite.project.activated` | **素序工作台**（已上线） | ActivityLogger（自动关联当前项目标签、预填「快速记一笔」并归属未命名专注段）<br/>ClipStack（顶部轻提示条，一键跳转同名信息卡分组或筛选相关素材）<br/>CalendarTodo（今日页展示活动项目轻提示条，一键新建 `[项目名]` 待办） | `projectId: String`, `projectName: String`, `rootPath: String`, `source: "PersonalWorkbench"` |
 | `com.wanglinwuying.suite.focus.started` | CalendarTodo | MarkWrite（可选进入专注模式）<br/>ClipStack（可选静音暂停） | `project: String`, `minutes: Int`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.focus.ended` | CalendarTodo | ActivityLogger（将已完成专注段记入项目时间账本）<br/>MarkWrite（可选退出联动专注） | `project: String`, `elapsedSeconds: Int`, `completed: Bool`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.meeting.starting` | CalendarTodo（支持「护盾入会」一键触发） | ClipStack（自动开启隐身暂停，防止共享屏幕暴露剪贴板）；CalendarTodo 本身同步在会议期间临时屏蔽边缘滑出 | `title: String`, `minutesUntilStart: Int`, `durationMinutes: Int`, `source: "CalendarTodo"` |
@@ -92,7 +92,7 @@
 
 | 应用 | 快照路径 | 核心脱敏字段 | 隐私红线 |
 | --- | --- | --- | --- |
-| **素序工作台**（v2 新增） | `~/Library/Application Support/com.personalworkbench.app/widget-snapshot.json` | `version`, `updatedAt`, `activeProjectName`, `openTodoCount`, `nextTicketTitle`, `last7DaysCounts` | 不含笔记正文、不含文件路径私密段落与未保存草稿 |
+| **素序工作台**（已上线） | `~/Library/Application Support/com.wanglinwuying.personal-workbench/widget-snapshot.json` | `version`, `updatedAt`, `activeProjectName`, `projectCount` | 不含笔记正文、不含文件路径与未保存草稿 |
 | **ActivityLogger** | `~/Library/Application Support/ActivityLogger/widget-snapshot.json` | `version`, `updatedAt`, `today`, `operations`, `activeSeconds`, `focusBlockCount`, `focusSeconds`, `topCategories`, `last7Days`, `hourlyActiveMinutes` | 不含备注正文、不含原始按键事件 |
 | **ClipStack** | `~/Library/Application Support/ClipStack/widget-snapshot.json` | `items: [{ kindRaw, preview, alias }]` | 不含加密保险箱条目、不含阅后即焚条目 |
 | **CalendarTodo** | `~/Library/Application Support/CalendarTodo/widget-snapshot.json` | 日程与待办摘要 | 仅本地当前账户可见 |

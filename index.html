@@ -1584,36 +1584,36 @@
             </div>
 
             <div class="glaze-row" aria-label="选择矿物釉色">
-              <button class="glaze-chip active" type="button" data-glaze="porcelain">素瓷</button>
-              <button class="glaze-chip" type="button" data-glaze="ink">墨砚</button>
-              <button class="glaze-chip" type="button" data-glaze="lake">山湖</button>
-              <button class="glaze-chip" type="button" data-glaze="persimmon">暖柿</button>
+              <button class="glaze-chip active" type="button" data-glaze="porcelain" data-i18n="glaze_porcelain">素瓷</button>
+              <button class="glaze-chip" type="button" data-glaze="ink" data-i18n="glaze_ink">墨砚</button>
+              <button class="glaze-chip" type="button" data-glaze="lake" data-i18n="glaze_lake">山湖</button>
+              <button class="glaze-chip" type="button" data-glaze="persimmon" data-i18n="glaze_persimmon">暖柿</button>
             </div>
 
             <div id="playCardControls">
               <div class="play-field">
-                <label for="playTitle">标题</label>
+                <label for="playTitle" data-i18n="play_label_title">标题</label>
                 <input id="playTitle" type="text" value="草稿纸上的夏天" maxlength="32" />
               </div>
               <div class="play-field">
-                <label for="playBody">正文段落（实时排入 3:4 卡片）</label>
+                <label for="playBody" data-i18n="play_label_body">正文段落（实时排入 3:4 卡片）</label>
                 <textarea id="playBody">老槐树下的晚风把草稿纸吹得哗哗作响，窗边的橘子汽水冒着细密的气泡。
 
 写长文不需要昂贵的订阅，也不必把草稿交到云端。打开本地文件夹，把每一章安安静静写完，再一键出图或成书。</textarea>
               </div>
-              <button class="btn btn-primary btn-sm" id="downloadCardBtn" type="button">下载 1080×1440 高清 PNG</button>
+              <button class="btn btn-primary btn-sm" id="downloadCardBtn" type="button" data-i18n="play_btn_download">下载 1080×1440 高清 PNG</button>
             </div>
 
             <div id="playWidgetControls" hidden>
               <div class="play-field">
-                <label for="playCountdownName">自定义倒数日名称</label>
+                <label for="playCountdownName" data-i18n="play_label_cd_name">自定义倒数日名称</label>
                 <input id="playCountdownName" type="text" value="春节假期" maxlength="16" />
               </div>
               <div class="play-field">
-                <label for="playCountdownDays">距离天数</label>
+                <label for="playCountdownDays" data-i18n="play_label_cd_days">距离天数</label>
                 <input id="playCountdownDays" type="number" value="28" min="0" max="365" />
               </div>
-              <p style="font-size: 13px; color: var(--ink-2); margin: 0;">点击右侧待办条目，直接体验桌面小组件交互勾选。</p>
+              <p style="font-size: 13px; color: var(--ink-2); margin: 0;" data-i18n="play_widget_hint">点击右侧待办条目，直接体验桌面小组件交互勾选。</p>
             </div>
           </div>
 
@@ -1658,7 +1658,7 @@
               <img src="assets/icons/workbench.png" alt="素序工作台图标" />
               <div>
                 <strong>素序工作台 · Personal Workbench</strong>
-                <span>macOS 14+ · 生态中枢</span>
+                <span data-i18n="dl_wb_platform">macOS 14+ / Windows 11 · 生态中枢</span>
               </div>
             </div>
             <div class="dl-summary" data-i18n="dl_wb">按项目收拢文件夹、窗口布局、七日作品集与群聊纯文本周报</div>
@@ -1774,12 +1774,14 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
     <div class="wrap footer-inner">
       <div>素序 · SuSuite — 由 <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">alin</a> 开源维护（MIT）</div>
       <div class="footer-links">
-        <a href="https://github.com/wangLinWuYing/SuSuite" target="_blank" rel="noopener">总览仓库</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/DESIGN.md" target="_blank" rel="noopener">设计规范</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2.2</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私白皮书</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/SHOWCASE.md" target="_blank" rel="noopener">真实案例馆</a>
-        <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener">GitHub 主页</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite" target="_blank" rel="noopener" data-i18n="ft_repo">总览仓库</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/DESIGN.md" target="_blank" rel="noopener" data-i18n="ft_design">设计规范</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener" data-i18n="ft_protocol">联动协议 v2.2</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="ft_privacy">隐私白皮书</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="ft_security">安全声明</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-i18n="ft_changelog">更新日志</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/SHOWCASE.md" target="_blank" rel="noopener" data-i18n="ft_showcase">真实案例馆</a>
+        <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener" data-i18n="ft_github">GitHub 主页</a>
       </div>
     </div>
   </footer>
@@ -1848,6 +1850,25 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         play_sub: "纯浏览器本地渲染，不上传任何输入文字。切一款矿物釉色，感受墨写 3:4 卡片和「素瓷日签」桌面小组件的真实质感。",
         play_tab_card: "墨写 · 3:4 素瓷卡片",
         play_tab_widget: "CalendarTodo · 素瓷日签",
+        glaze_porcelain: "素瓷",
+        glaze_ink: "墨砚",
+        glaze_lake: "山湖",
+        glaze_persimmon: "暖柿",
+        play_label_title: "标题",
+        play_label_body: "正文段落（实时排入 3:4 卡片）",
+        play_btn_download: "下载 1080×1440 高清 PNG",
+        play_label_cd_name: "自定义倒数日名称",
+        play_label_cd_days: "距离天数",
+        play_widget_hint: "点击右侧待办条目，直接体验桌面小组件交互勾选。",
+        dl_wb_platform: "macOS 14+ / Windows 11 · 生态中枢",
+        ft_repo: "总览仓库",
+        ft_design: "设计规范",
+        ft_protocol: "联动协议 v2.2",
+        ft_privacy: "隐私白皮书",
+        ft_security: "安全声明",
+        ft_changelog: "更新日志",
+        ft_showcase: "真实案例馆",
+        ft_github: "GitHub 主页",
         day_heading: "装在一起时，一天是这样串起来的",
         day_sub: "没有复杂的配置，也不需要额外装后台管家。所有配合都在本机悄悄完成，每项联动都能随时开关。",
         mani_heading: "克制，是每天都要用的软件最好的脾气",
@@ -1944,6 +1965,25 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         play_sub: "Rendered 100% locally in your browser—nothing is sent to any server. Switch mineral glazes to preview MarkWrite 3:4 cards and CalendarTodo daily-card widgets.",
         play_tab_card: "MarkWrite · 3:4 Porcelain Card",
         play_tab_widget: "CalendarTodo · Daily-Card Widget",
+        glaze_porcelain: "Porcelain",
+        glaze_ink: "Inkstone",
+        glaze_lake: "Lake Blue",
+        glaze_persimmon: "Persimmon",
+        play_label_title: "Title",
+        play_label_body: "Body (live-typeset into a 3:4 card)",
+        play_btn_download: "Download 1080×1440 PNG",
+        play_label_cd_name: "Custom Countdown Title",
+        play_label_cd_days: "Days Remaining",
+        play_widget_hint: "Click any task on the right to preview the interactive desktop widget.",
+        dl_wb_platform: "macOS 14+ / Windows 11 · Suite Hub",
+        ft_repo: "Overview Repo",
+        ft_design: "Design System",
+        ft_protocol: "Protocol v2.2",
+        ft_privacy: "Privacy",
+        ft_security: "Security",
+        ft_changelog: "Changelog",
+        ft_showcase: "Showcase",
+        ft_github: "GitHub Profile",
         day_heading: "How the five apps connect through a normal day",
         day_sub: "No cloud bridge, no extra background daemon. Local handoffs stay silent until you turn them on.",
         mani_heading: "Calm tools respect your attention and your files",
