@@ -14,16 +14,16 @@
 
 | 应用 | 矿物釉色 | 核心用途 | 下载 |
 | --- | --- | --- | --- |
-| **[素序工作台（Personal Workbench）](https://github.com/wangLinWuYing/personal-workbench)** | 靛青 `#2B5B78` | 把散落在电脑各处的文件夹、资料、应用和网页收拢成项目，点一次「继续工作」恢复现场；内置大众建项预设、山湖列车首页、跨天「下一站」车票、七日作品集、素序一键场景套餐与桌面窗口布局记忆 | [v0.15.0](https://github.com/wangLinWuYing/personal-workbench/releases/latest) |
+| **[素序工作台（Personal Workbench）](https://github.com/wangLinWuYing/personal-workbench)** | 靛青 `#2B5B78` | 把散落在电脑各处的文件夹、资料、应用和网页收拢成项目，点一次「继续工作」恢复现场；内置大众建项预设、跨天「下一站」车票、七日作品集（支持离线素瓷 HTML 汇报单与群聊纯文本周报）、25 分钟专注仪式与桌面窗口布局记忆 | [v0.16.0](https://github.com/wangLinWuYing/personal-workbench/releases/latest) |
 
 ### 四款 macOS 原生轻助手
 
 | 应用 | 矿物釉色 | 核心用途 | 下载 |
 | --- | --- | --- | --- |
-| **[ClipStack](https://github.com/wangLinWuYing/ClipStack)** | 青金蓝 `#1D6FE2` | 剪贴板列表/卡片流双视图、截图离线提字（OCR）、打码/红框/编号步骤圈 ①②③ 与四款矿物釉美化、常用信息卡模板、Touch ID 加密保险箱 | [v2.4.0](https://github.com/wangLinWuYing/ClipStack/releases/latest) |
-| **[CalendarTodo](https://github.com/wangLinWuYing/CalendarTodo)** | 琥珀柿 `#DF6B27` | 屏幕边缘滑出的日程与待办侧边栏，内置农历/24节气/法定「休/班」与节日倒数、四档本机合成专注氛围音、风铃完成提示音与「素瓷日签」桌面小组件 | [v3.4.0](https://github.com/wangLinWuYing/CalendarTodo/releases/latest) |
-| **[MarkWrite（墨写）](https://github.com/wangLinWuYing/MarkWrite)** | 朱砂红 `#C83C2E` | 中文长文与写书工具，轻排版工具栏、人物/设定/灵感资料卡、零 Git 章节时光机、一键公众号排版、素瓷长图文与小红书 3:4 切图、四色封面 EPUB 电子书 | [v4.7.0](https://github.com/wangLinWuYing/MarkWrite/releases/latest) |
-| **[ActivityLogger（素时账本）](https://github.com/wangLinWuYing/ActivityLogger)** | 松烟青 `#1E8C76` | 不联网的个人时间与专注账本，免高危权限专注时长与 52 周热力图、每日专注目标细进度条、任意周期素瓷明信片、可选本机/国产模型脱敏周复盘 | [v3.4.0](https://github.com/wangLinWuYing/ActivityLogger/releases/latest) |
+| **[ClipStack](https://github.com/wangLinWuYing/ClipStack)** | 青金蓝 `#1D6FE2` | 剪贴板列表/卡片流双视图、截图离线提字（OCR）、**自动识别隐私一键打码**、箭头/批注/编号步骤圈、**3:4 & 2.35:1 社媒套壳与多图拼长图**、常用信息卡模板与 Touch ID 加密保险箱 | [v2.5.0](https://github.com/wangLinWuYing/ClipStack/releases/latest) |
+| **[CalendarTodo](https://github.com/wangLinWuYing/CalendarTodo)** | 琥珀柿 `#DF6B27` | 屏幕边缘滑出的日程与待办侧边栏，内置农历/24节气/法定「休/班」、**近 3 工作日一键发约会空档**、**护盾入会防社死**、**群聊直贴纯文本日报**、剪贴板纪要拆清单与「素瓷日签」小组件 | [v3.5.0](https://github.com/wangLinWuYing/CalendarTodo/releases/latest) |
+| **[MarkWrite（墨写）](https://github.com/wangLinWuYing/MarkWrite)** | 朱砂红 `#C83C2E` | 中文长文与写书工具，素瓷纸底与宋体切换、人物/设定/灵感资料卡、零 Git 时光机、**成稿体检一键修复**、**四色公众号排版（含外链转注与图注）**、**离线听稿校对**、小红书组图/金句签/完稿藏书票与四色封面 EPUB | [v4.8.0](https://github.com/wangLinWuYing/MarkWrite/releases/latest) |
+| **[ActivityLogger（素时账本）](https://github.com/wangLinWuYing/ActivityLogger)** | 松烟青 `#1E8C76` | 不联网的个人时间与专注账本，**默认免权限去极客化专注视窗**、**黄金心流 2 小时时段发现**、52 周热力图、每日专注目标细进度条、4 张素瓷叙事复盘组图与脱敏温和周复盘 | [v3.5.0](https://github.com/wangLinWuYing/ActivityLogger/releases/latest) |
 
 ---
 
@@ -59,6 +59,6 @@ brew install --cask wangLinWuYing/tap/activitylogger
 ## 文档导航
 
 - [设计与文案规范（DESIGN.md）](DESIGN.md)
-- [跨应用本地联动协议 v2.1（PROTOCOL.md）](PROTOCOL.md)
+- [跨应用本地联动协议 v2.2（PROTOCOL.md）](PROTOCOL.md)
 - [隐私与权限白皮书（PRIVACY.md）](PRIVACY.md)
 - [真实场景案例馆（SHOWCASE.md）](SHOWCASE.md)
