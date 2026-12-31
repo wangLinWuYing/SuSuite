@@ -1,4 +1,4 @@
-# 素序 · SuSuite 跨应用本地联动协议规范（v2）
+# 素序 · SuSuite 跨应用本地联动协议规范（v2.1）
 
 本规范定义「素序 · SuSuite（1 + 4）」旗下 **素序工作台（Personal Workbench）** 与 **ClipStack、CalendarTodo、MarkWrite、ActivityLogger** 五款本地应用之间的轻量本地通信契约。所有通道均基于系统原生本地能力实现，**零云端依赖、零隐私上传、零额外后台常驻守护进程**。
 
@@ -62,6 +62,7 @@
 | --- | --- | --- |
 | `activitylogger://dashboard` | 打开并前置「素时账本 / 活动中心」窗口 | 无 |
 | `activitylogger://log?project=<name>&minutes=<N>&note=<text>` | 向本地加密账本写入一笔项目用时记录 | `project`（1–80 字符），`minutes`（0–1440，默认 0），`note`（可选，≤ 4000 字符） |
+| `activitylogger://preset?mode=writer\|office\|quiet` | 应用素序一键场景联动套餐并广播至所有运行中的兄弟应用（v2.1 新增） | `mode`：`writer`（写作者套餐）、`office`（上班族套餐）或 `quiet`（安静单品） |
 
 ---
 
@@ -77,6 +78,7 @@
 | `com.wanglinwuying.suite.meeting.starting` | CalendarTodo | ClipStack（自动开启隐身暂停，防止共享屏幕暴露剪贴板） | `title: String`, `minutesUntilStart: Int`, `durationMinutes: Int`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.writing.milestone` | MarkWrite | ActivityLogger（记一笔脱敏写作里程碑，不含正文） | `project: String`, `wordsDelta: Int`, `totalWords: Int`, `minutes: Int`, `source: "MarkWrite"` |
 | `com.wanglinwuying.suite.appearance.changed` | 任意一款应用 | 其余兄弟应用（开启「跟随生态切换浅色 / 深色」后同步明暗外观，各自保留专属矿物釉主色） | `mode: "system" \| "light" \| "dark"`, `source: String` |
+| `com.wanglinwuying.suite.preset.applied` | 任意一款应用（v2.1 新增） | 其余兄弟应用（按套餐一键同步跨应用联动开关：`writer` / `office` / `quiet`） | `mode: "writer" \| "office" \| "quiet"`, `source: String` |
 
 > `DistributedNotificationCenter` 的 `userInfo` 仅传递基础 PropertyList 类型（`String`、`Int`、`Bool`），并搭配 `deliverImmediately: true`。
 
