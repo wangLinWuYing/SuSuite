@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>素序 · SuSuite — 把电脑理顺，静下心做事</title>
   <meta name="description" content="素序 · SuSuite：开源永久免费的本地个人效率生态。1 个项目工作台搭配 4 款 macOS 原生轻助手，纯本地运行，数据只留在你的电脑里。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="素序 · SuSuite" />
+  <meta property="og:title" content="素序 · SuSuite — 开源永久免费的 1+4 本地个人效率生态" />
+  <meta property="og:description" content="1 个项目工作台搭配 4 款 macOS 原生轻助手：项目续接、离线自动隐私打码截图、贴边农历日程、本地长文写书出 EPUB、免权限专注账本。无账号、不上传、永久免费。" />
+  <meta property="og:url" content="https://wanglinwuying.github.io/SuSuite/" />
+  <meta property="og:image" content="https://wanglinwuying.github.io/SuSuite/assets/screenshots/workbench.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="素序 · SuSuite — Free Local-First 1+4 macOS Workspace" />
+  <meta name="twitter:description" content="One project workbench + four native Swift companions. Open source (MIT), zero cloud, zero subscriptions." />
+  <meta name="twitter:image" content="https://wanglinwuying.github.io/SuSuite/assets/screenshots/workbench.png" />
   <link rel="icon" type="image/png" href="assets/icons/markwrite.png" />
   <style>
     :root {
@@ -13,8 +23,8 @@
       --elevated: #ffffff;
       --nav-bg: rgba(247, 245, 240, 0.84);
       --ink: #1b1c1e;
-      --ink-2: #52555b;
-      --ink-3: #7b7e85;
+      --ink-2: #4c4f56;
+      --ink-3: #60636a;
       --hairline: rgba(27, 28, 30, 0.09);
       --hairline-strong: rgba(27, 28, 30, 0.16);
 
@@ -45,7 +55,7 @@
         --nav-bg: rgba(18, 19, 21, 0.84);
         --ink: #f3f1ec;
         --ink-2: #a8abb2;
-        --ink-3: #7c8089;
+        --ink-3: #9a9fa9;
         --hairline: rgba(243, 241, 236, 0.10);
         --hairline-strong: rgba(243, 241, 236, 0.18);
         --accent: #4c8fb5;
@@ -1284,8 +1294,8 @@
         <div class="hub-layout">
           <div>
             <div class="hub-tabs" role="tablist" aria-label="切换素序工作台视图">
-              <button class="hub-tab active" type="button" data-wb-img="assets/screenshots/workbench.png" data-i18n="wb_tab_home">山湖列车首页</button>
-              <button class="hub-tab" type="button" data-wb-img="assets/screenshots/workbench-ticket.png" data-i18n="wb_tab_ticket">「下一站」跨天车票</button>
+              <button class="hub-tab active" type="button" role="tab" aria-selected="true" data-wb-img="assets/screenshots/workbench.png" data-i18n="wb_tab_home">山湖列车首页</button>
+              <button class="hub-tab" type="button" role="tab" aria-selected="false" data-wb-img="assets/screenshots/workbench-ticket.png" data-i18n="wb_tab_ticket">「下一站」跨天车票</button>
             </div>
             <div class="stage-window">
               <img id="wbShot" src="assets/screenshots/workbench.png" alt="素序工作台实际界面截图" />
@@ -2257,7 +2267,11 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
 
     document.querySelectorAll(".hub-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".hub-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".hub-tab").forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
         document.getElementById("wbShot").src = tab.getAttribute("data-wb-img");
       });
     });
@@ -2425,7 +2439,15 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       prog.textContent = `${doneCount}/${sampleWidgetTodos.length}`;
       prog.style.color = p.accent;
       sampleWidgetTodos.forEach((item) => {
-        const row = document.createElement("div");
+        const row = document.createElement("button");
+        row.type = "button";
+        row.setAttribute("role", "checkbox");
+        row.setAttribute("aria-checked", item.done ? "true" : "false");
+        row.style.border = "0";
+        row.style.width = "100%";
+        row.style.textAlign = "left";
+        row.style.font = "inherit";
+        row.style.color = "inherit";
         row.className = "widget-todo" + (item.done ? " done" : "");
         row.innerHTML = `<strong style="color:${p.accent}">${item.done ? "●" : "○"}</strong><span>${item.text}</span>`;
         row.onclick = () => {

@@ -18,7 +18,8 @@
 
 ## 1. URL Scheme 矩阵（点对点动作调用）
 
-### 1.1 `suworkbench://`（v2 新增 · 生态中枢）
+### 1.1 `suworkbench://`（规划路由 · 随工作台下一阶段补全）
+> 说明：素序工作台当前已实现通过 `open_suite_url` 向四款原生助手单向发起联动（送稿至 `markwrite://append`、加待办至 `calendartodo://add`、开启专注 `calendartodo://focus`、暂停剪贴板 `clipstack://pause`、查看 `activitylogger://dashboard`）；下方 `suworkbench://` 入站路由与 `project.activated` 反向广播属于 v2.2 路线图约定，将在后续版本落地。
 | URL | 说明 | 参数 |
 | --- | --- | --- |
 | `suworkbench://home` | 打开并前置素序工作台首页 | 无 |
