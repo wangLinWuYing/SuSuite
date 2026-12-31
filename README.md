@@ -1,80 +1,61 @@
-# 素序 · SuSuite — macOS 本地原生个人效率生态
+# 素序 · SuSuite
 
-> **零第三方依赖 · 纯原生 Swift / AppKit / SwiftUI · 100% 本地隐私 · 单品独立、合体增效**
->
-> 🌐 **官网门户**：[https://wanglinwuying.github.io/SuSuite/](https://wanglinwuying.github.io/SuSuite/) · 📐 **协议规范**：[PROTOCOL.md](PROTOCOL.md)
+**开源永久免费的本地个人效率生态（1 个中枢 + 4 款轻助手）。**
 
-「素序 · SuSuite」由四款独立 macOS 原生应用组成，采用统一的**素瓷底色 + 墨炭主体 + 东方矿物釉点缀色**（青金蓝 / 琥珀柿 / 朱砂红 / 松烟青）设计语言，完整覆盖知识工作者与长篇创作者每天的四个核心环节：**捕获素材 → 规划与专注 → 深度创作与交稿 → 节奏观测与复盘**。
+🌐 **官网**：[https://wanglinwuying.github.io/SuSuite/](https://wanglinwuying.github.io/SuSuite/) · 🎨 **设计规范**：[DESIGN.md](DESIGN.md) · 📐 **联动协议**：[PROTOCOL.md](PROTOCOL.md)
 
-```mermaid
-flowchart LR
-    CS["ClipStack<br/>捕获与素材库"]
-    CT["CalendarTodo<br/>日程 · 待办 · 专注"]
-    MW["MarkWrite<br/>长篇创作 · 排版交稿"]
-    AL["ActivityLogger<br/>无感节奏 · 加密复盘"]
-
-    CS -- "⌘K 转待办 (calendartodo://)" --> CT
-    CS -- "⌘K 送入素材箱 (markwrite://)" --> MW
-    CT -- "会前/专注自动隐身 (DistributedNotification)" --> CS
-    CT -- "专注结束自动记项目 (DistributedNotification)" --> AL
-    CT -- "三合一周报直出并打开 (markwrite://)" --> MW
-    MW -- "脱敏写作字数快照 (widget-snapshot.json)" --> CT
-    MW -- "脱敏写作里程碑 (DistributedNotification)" --> AL
-    AL -- "7 天活跃与专注块叠加 (widget-snapshot.json)" --> CT
-```
+素序面向每天在电脑前处理多件事、写长文、理资料的普通用户。全系数据只保存在你自己的电脑里，不要求登录账号，不设订阅付费，单装任意一款都轻盈顺手，装在一起后通过本机协议自动配合。
 
 ---
 
-## 四款单品定位
+## 「1 + 4」产品家族
 
-| 应用 | 环节 | 标志点缀色 | 核心职责 | 入口与协议 |
-| --- | --- | --- | --- | --- |
-| **ClipStack** | 捕获（Capture） | 青金蓝 `#1D6FE2` | 剪贴板历史、SQLite FTS5、离线 OCR、粘贴栈、屏幕贴图、加密保险箱 | `clipstack://` · `AppIntents` · Widget |
-| **CalendarTodo** | 规划与执行（Plan & Focus） | 琥珀柿 `#DF6B27` | 边缘日程与待办驾驶舱、会前强提醒、智能空档、番茄钟雨声白噪音 | `calendartodo://` · `AppIntents` · Widget |
-| **MarkWrite** | 深度产出（Create & Publish） | 朱砂红 `#C83C2E` | 中文长篇 Markdown 写作、多章工作区、跨章检索、EPUB/PDF/Word 交稿 | `markwrite://` · CLI (`--render`, `--export-epub`) |
-| **ActivityLogger** | 观测与复盘（Observe & Reflect） | 松烟青 `#1E8C76` | 纯本地 AES-GCM 加密节奏记录、专注块识别、52 周热力图、本机 AI 复盘 | `activitylogger://` · `AppIntents` · Snapshot |
+### 生态中枢
 
----
+| 应用 | 矿物釉色 | 核心用途 | 下载 |
+| --- | --- | --- | --- |
+| **[素序工作台（Personal Workbench）](https://github.com/wangLinWuYing/personal-workbench)** | 靛青 `#2B5B78` | 把散落在电脑各处的文件夹、资料、应用和网页收拢成项目，点一次「继续工作」恢复现场；内置山湖列车首页、跨天「下一站」车票、七日作品集与 macOS 桌面窗口布局记忆 | [GitHub Releases](https://github.com/wangLinWuYing/personal-workbench/releases) |
 
-## 设计原则（生态红线）
+### 四款 macOS 原生轻助手
 
-1. **单品 100% 独立可用**：四款应用互不强依赖。只装其中任意一款都干净轻盈、绝无冗余弹窗或强制绑定。
-2. **渐进增强（Progressive Enhancement）**：检测到兄弟应用已安装或开启联动开关时，跨应用能力自动点亮；未安装时保持静默。
-3. **零常驻守护进程**：不引入第 5 个后台常驻服务，全部复用 macOS 原生能力（URL Scheme、`DistributedNotificationCenter`、`0o600` 只读聚合快照、`AppIntents`）。
-4. **隐私边界不可突破**：
-   - ActivityLogger 的 `.al2` 加密日志与备注正文永不外泄；
-   - ClipStack 的加密保险箱（Vault）与阅后即焚条目永不进入跨应用快照或快捷外发；
-   - MarkWrite 的稿件正文永不进入跨应用快照，仅共享脱敏的字数与工作区统计。
+| 应用 | 矿物釉色 | 核心用途 | 下载 |
+| --- | --- | --- | --- |
+| **[ClipStack](https://github.com/wangLinWuYing/ClipStack)** | 青金蓝 `#1D6FE2` | 剪贴板历史找回、截图离线提字（OCR）、马赛克打码与美化、常用信息卡、Touch ID 加密保险箱 | [最新安装包](https://github.com/wangLinWuYing/ClipStack/releases/latest) |
+| **[CalendarTodo](https://github.com/wangLinWuYing/CalendarTodo)** | 琥珀柿 `#DF6B27` | 屏幕边缘滑出的日程与待办侧边栏，与 Apple 日历/提醒双向同步，支持会前提醒、雨声白噪音专注与桌面小组件 | [最新安装包](https://github.com/wangLinWuYing/CalendarTodo/releases/latest) |
+| **[MarkWrite（墨写）](https://github.com/wangLinWuYing/MarkWrite)** | 朱砂红 `#C83C2E` | 面向中文长文与写书的本地写作工具，按分卷章节管理，跨章搜索，一键导出 Word、PDF、HTML 与整书 EPUB | [最新安装包](https://github.com/wangLinWuYing/MarkWrite/releases/latest) |
+| **[ActivityLogger（素时账本）](https://github.com/wangLinWuYing/ActivityLogger)** | 松烟青 `#1E8C76` | 不联网的个人时间与专注账本，查看每天活跃时段、专注块与 52 周热力图，日志使用本机钥匙串加密 | [最新安装包](https://github.com/wangLinWuYing/ActivityLogger/releases/latest) |
 
 ---
 
-## 已打通的核心联动场景（v1.0）
+## 设计原则
 
-- **剪贴板直达待办**：在 ClipStack 任意非加密记录按 `⌘K` →「发送到 CalendarTodo 待办」，自动调起 NLP 时间与优先级解析。
-- **剪贴板直达 MarkWrite 素材箱**：在 ClipStack 任意非加密记录（含截图与 OCR 文字）按 `⌘K` →「发送到 MarkWrite 素材箱」，自动附来源 App 与时间戳写入 `素材收集.md` 并拉起 MarkWrite。
-- **开会共享屏幕防社死**：CalendarTodo 会前强提醒触发时广播会议开始事件，ClipStack（开启开关后）自动进入隐身暂停监听模式，避免投屏/录屏时意外记录或暴露敏感剪贴板。
-- **专注番茄钟自动记项目**：CalendarTodo 番茄钟开始与完成时广播专注事件；ActivityLogger 自动将完成的专注时段以项目工时记入本地加密日志，MarkWrite 可选自动切入专注模式。
-- **三合一复盘周报直出**：CalendarTodo「7 天时间洞察」融合 **CalendarTodo（日程/专注/待办）+ ActivityLogger（7 天活跃与专注块）+ MarkWrite（当日写作产出）**，一键写入 Markdown 周报并通过 `markwrite://open` 直接在 MarkWrite 中打开润色。
-- **跨应用外观联动**：在任意一款应用中切换「浅色 / 深色 / 跟随系统」，其余三款同步切换主题明暗，同时各自保留专属矿物釉点缀色。
+1. **单品独立好用**：五款应用互不捆绑，只装其中任何一款都不会弹广告或强迫安装全家桶。
+2. **默认简单，进阶留口**：首屏只保留日常高频功能与大白话说明，极客和开发者向的高级能力统一收纳在设置里的专家选项中。
+3. **本机协作，隐私不越界**：跨应用联动全部在本机完成，没有额外后台守护进程；加密保险箱、阅后即焚记录和文稿正文绝不进入跨应用快照。
+4. **开源永久免费**：全系采用 MIT 开源协议，永久免费使用。
 
 ---
 
-## 一键安装（Homebrew Tap）
+## 首次打开提示（开源免费软件）
 
-四款应用共享同一个 Homebrew Tap（`wangLinWuYing/tap`），可按需单装，也可一次装齐：
+由于当前未购置商业开发者签名，macOS 首次打开可能提示「无法验证开发者」。在「应用程序」文件夹中**右键点击应用图标 → 选择「打开」**确认一次，之后即可正常双击启动。
+
+<details>
+<summary>开发者通道：通过 Homebrew 安装四款 Swift 原生应用</summary>
 
 ```bash
 brew tap wangLinWuYing/tap
-
-# 按需安装
 brew install --cask wangLinWuYing/tap/clipstack
 brew install --cask wangLinWuYing/tap/calendartodo
 brew install --cask wangLinWuYing/tap/markwrite
 brew install --cask wangLinWuYing/tap/activitylogger
 ```
 
+</details>
+
 ---
 
 ## 文档导航
 
-- [跨应用本地联动协议规范 v1（PROTOCOL.md）](PROTOCOL.md)
+- [设计与文案规范（DESIGN.md）](DESIGN.md)
+- [跨应用本地联动协议 v2（PROTOCOL.md）](PROTOCOL.md)
