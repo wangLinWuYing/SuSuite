@@ -923,20 +923,20 @@
       .stage-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
 
-    /* Interactive Playground (Wave 7) */
+    /* Interactive Playground & Wave 10 Desktop Theater + Role Picker */
     .play-shell {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 28px;
       align-items: start;
       background: var(--elevated);
-      border: 1px solid var(--line);
+      border: 1px solid var(--hairline);
       border-radius: 18px;
       padding: 28px;
     }
     .play-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .play-tab {
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--hairline-strong);
       background: transparent;
       color: var(--ink-2);
       padding: 8px 14px;
@@ -956,7 +956,7 @@
     .play-field input, .play-field textarea {
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--hairline-strong);
       background: var(--canvas);
       color: var(--ink);
       border-radius: 10px;
@@ -968,7 +968,7 @@
     .play-field textarea { min-height: 128px; resize: vertical; }
     .glaze-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
     .glaze-chip {
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--hairline-strong);
       background: var(--surface);
       color: var(--ink);
       border-radius: 999px;
@@ -984,10 +984,140 @@
       align-items: center;
       justify-content: center;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--hairline);
       border-radius: 14px;
       padding: 20px;
       min-height: 400px;
+    }
+
+    /* Miniature Porcelain Desktop Theater (Wave 10) */
+    .theater {
+      position: relative;
+      height: 176px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .theater-menubar {
+      height: 24px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-2);
+      background: var(--elevated);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .theater-status { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+    .theater-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(30, 140, 118, 0.12);
+      color: var(--glaze-al);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .theater-win {
+      position: absolute;
+      top: 36px;
+      left: 16px;
+      width: 58%;
+      height: 124px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--hairline-strong);
+      padding: 12px 14px;
+      box-sizing: border-box;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .theater-win-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .theater-win-body { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+    .theater-edge {
+      position: absolute;
+      top: 36px;
+      right: 12px;
+      width: 34%;
+      height: 124px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--hairline-strong);
+      padding: 10px 12px;
+      box-sizing: border-box;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    .theater-edge-title { font-size: 11.5px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .theater-edge-line { font-size: 11px; color: var(--ink-2); line-height: 1.5; }
+    .theater-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Role Picker (Wave 10) */
+    .role-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .role-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .role-btn {
+      border: 1px solid var(--hairline-strong);
+      background: var(--elevated);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+    .role-note { font-size: 13px; color: var(--ink-2); }
+    .download-row.dimmed { opacity: 0.42; }
+    .download-row.recommended { background: rgba(200, 60, 46, 0.04); }
+    .gatekeeper-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--elevated);
     }
     .play-canvas {
       width: 100%;
@@ -1029,6 +1159,23 @@
     .widget-todo.done span { text-decoration: line-through; opacity: 0.55; }
     @media (max-width: 820px) {
       .play-shell { grid-template-columns: 1fr; padding: 18px; }
+    }
+    @media (max-width: 640px) {
+      .theater { height: auto; padding-bottom: 12px; }
+      .theater-win, .theater-edge {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 10px 12px 0;
+      }
+      .theater-pill {
+        position: static;
+        transform: none;
+        display: table;
+        margin: 10px auto 0;
+        white-space: normal;
+        text-align: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1168,7 +1315,7 @@
             <div class="hub-cta">
               <a class="btn btn-primary btn-sm" href="https://github.com/wangLinWuYing/personal-workbench/releases/latest" target="_blank" rel="noopener" data-i18n="wb_btn_dl">下载素序工作台</a>
               <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/personal-workbench" target="_blank" rel="noopener" data-i18n="wb_btn_repo">查看源码与说明</a>
-              <span class="version-tag" data-repo="personal-workbench">v0.15.0</span>
+              <span class="version-tag" data-repo="personal-workbench">v0.16.0</span>
             </div>
           </div>
         </div>
@@ -1207,7 +1354,7 @@
               <div class="companion-actions">
                 <a class="btn btn-primary btn-sm" style="background: var(--glaze-cs);" href="https://github.com/wangLinWuYing/ClipStack/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_app">下载安装包</a>
                 <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/ClipStack" target="_blank" rel="noopener">GitHub</a>
-                <span class="version-tag" data-repo="ClipStack">v2.4.0</span>
+                <span class="version-tag" data-repo="ClipStack">v2.5.0</span>
               </div>
             </div>
             <div class="companion-media">
@@ -1236,7 +1383,7 @@
               <div class="companion-actions">
                 <a class="btn btn-primary btn-sm" style="background: var(--glaze-ct);" href="https://github.com/wangLinWuYing/CalendarTodo/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_app">下载安装包</a>
                 <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/CalendarTodo" target="_blank" rel="noopener">GitHub</a>
-                <span class="version-tag" data-repo="CalendarTodo">v3.4.0</span>
+                <span class="version-tag" data-repo="CalendarTodo">v3.5.0</span>
               </div>
             </div>
             <div class="companion-media">
@@ -1265,7 +1412,7 @@
               <div class="companion-actions">
                 <a class="btn btn-primary btn-sm" style="background: var(--glaze-mw);" href="https://github.com/wangLinWuYing/MarkWrite/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_app">下载安装包</a>
                 <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/MarkWrite" target="_blank" rel="noopener">GitHub</a>
-                <span class="version-tag" data-repo="MarkWrite">v4.7.0</span>
+                <span class="version-tag" data-repo="MarkWrite">v4.8.0</span>
               </div>
             </div>
             <div class="companion-media">
@@ -1294,7 +1441,7 @@
               <div class="companion-actions">
                 <a class="btn btn-primary btn-sm" style="background: var(--glaze-al);" href="https://github.com/wangLinWuYing/ActivityLogger/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_app">下载安装包</a>
                 <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/ActivityLogger" target="_blank" rel="noopener">GitHub</a>
-                <span class="version-tag" data-repo="ActivityLogger">v3.4.0</span>
+                <span class="version-tag" data-repo="ActivityLogger">v3.5.0</span>
               </div>
             </div>
             <div class="companion-media">
@@ -1318,6 +1465,30 @@
         <div class="day-layout">
           <div class="day-moments" id="momentTabs" role="tablist" aria-label="选择日常联动场景"></div>
           <div class="day-stage" aria-live="polite">
+            <div class="theater" aria-hidden="true">
+              <div class="theater-menubar">
+                <span id="theaterTime">09:00 · 素序桌面</span>
+                <div class="theater-status">
+                  <span class="theater-badge" id="theaterBadge">素时账本 · 专注记录中</span>
+                </div>
+              </div>
+              <div class="theater-win" id="theaterMainWin">
+                <div class="theater-win-head">
+                  <span class="dot" id="theaterMainDot" style="background: var(--glaze-wb);"></span>
+                  <span id="theaterMainTitle">素序工作台</span>
+                </div>
+                <div class="theater-win-body" id="theaterMainBody">点击「继续工作」，一键恢复项目现场</div>
+              </div>
+              <div class="theater-edge" id="theaterEdgePanel">
+                <div class="theater-edge-title">
+                  <span class="dot" id="theaterEdgeDot" style="background: var(--glaze-ct);"></span>
+                  <span id="theaterEdgeTitle">贴边日程</span>
+                </div>
+                <div class="theater-edge-line" id="theaterEdgeBody">今日 3 项待办 · 10:30 项目同步</div>
+              </div>
+              <div class="theater-pill" id="theaterPill">本机静默联动 · 零云端上传</div>
+            </div>
+
             <div class="flow-pair">
               <div class="flow-node">
                 <div class="flow-node-head">
@@ -1462,8 +1633,17 @@
           </p>
         </div>
 
+        <div class="role-picker" role="region" aria-label="按使用场景挑选素序应用">
+          <div class="role-pills" role="tablist" aria-label="角色推荐方案">
+            <button class="role-btn active" type="button" data-role="all" role="tab" aria-selected="true" data-i18n="role_all">1 + 4 完整桌面</button>
+            <button class="role-btn" type="button" data-role="writer" role="tab" aria-selected="false" data-i18n="role_writer">长文写作者（3 款）</button>
+            <button class="role-btn" type="button" data-role="office" role="tab" aria-selected="false" data-i18n="role_office">多项目上班族（4 款）</button>
+          </div>
+          <span class="role-note" id="roleNote" data-i18n="role_note_all">五款协同覆盖项目整理、剪贴截图、日程专注、长文出版与时间复盘。</span>
+        </div>
+
         <div class="download-table">
-          <div class="download-row">
+          <div class="download-row" data-app="workbench">
             <div class="dl-app">
               <img src="assets/icons/workbench.png" alt="素序工作台图标" />
               <div>
@@ -1471,14 +1651,14 @@
                 <span>macOS 14+ · 生态中枢</span>
               </div>
             </div>
-            <div class="dl-summary" data-i18n="dl_wb">按项目收拢文件夹、资料、窗口布局与七日作品集</div>
+            <div class="dl-summary" data-i18n="dl_wb">按项目收拢文件夹、窗口布局、七日作品集与群聊纯文本周报</div>
             <div class="dl-action">
-              <span class="version-tag" data-repo="personal-workbench">v0.15.0</span>
+              <span class="version-tag" data-repo="personal-workbench">v0.16.0</span>
               <a class="btn btn-primary btn-sm" href="https://github.com/wangLinWuYing/personal-workbench/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_short">前往下载</a>
             </div>
           </div>
 
-          <div class="download-row">
+          <div class="download-row" data-app="clipstack">
             <div class="dl-app">
               <img src="assets/icons/clipstack.png" alt="ClipStack 图标" />
               <div>
@@ -1486,14 +1666,14 @@
                 <span>macOS 14+ · 原生 Swift</span>
               </div>
             </div>
-            <div class="dl-summary" data-i18n="dl_cs">剪贴板列表/卡片流、截图识字、编号打码美化与常用信息卡</div>
+            <div class="dl-summary" data-i18n="dl_cs">剪贴历史、自动识别隐私一键打码、多图拼长图与 3:4 / 2.35:1 套壳</div>
             <div class="dl-action">
-              <span class="version-tag" data-repo="ClipStack">v2.4.0</span>
+              <span class="version-tag" data-repo="ClipStack">v2.5.0</span>
               <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/ClipStack/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_short">前往下载</a>
             </div>
           </div>
 
-          <div class="download-row">
+          <div class="download-row" data-app="calendartodo">
             <div class="dl-app">
               <img src="assets/icons/calendartodo.png" alt="CalendarTodo 图标" />
               <div>
@@ -1501,14 +1681,14 @@
                 <span>macOS 14+ · 原生 Swift</span>
               </div>
             </div>
-            <div class="dl-summary" data-i18n="dl_ct">贴边日程待办、农历节气「休/班」、四档氛围音与素瓷日签小组件</div>
+            <div class="dl-summary" data-i18n="dl_ct">贴边日程、农历「休/班」、一键发约会空档、护盾入会与群聊直贴日报</div>
             <div class="dl-action">
-              <span class="version-tag" data-repo="CalendarTodo">v3.4.0</span>
+              <span class="version-tag" data-repo="CalendarTodo">v3.5.0</span>
               <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/CalendarTodo/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_short">前往下载</a>
             </div>
           </div>
 
-          <div class="download-row">
+          <div class="download-row" data-app="markwrite">
             <div class="dl-app">
               <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite 图标" />
               <div>
@@ -1516,14 +1696,14 @@
                 <span>macOS 13+ · 原生 Swift</span>
               </div>
             </div>
-            <div class="dl-summary" data-i18n="dl_mw">本地长文写书、资料卡与时光机、公众号排版、小红书切图与四色封面 EPUB</div>
+            <div class="dl-summary" data-i18n="dl_mw">本地写书、四色公众号排版、成稿一键修复、离线听稿、金句签与藏书票</div>
             <div class="dl-action">
-              <span class="version-tag" data-repo="MarkWrite">v4.7.0</span>
+              <span class="version-tag" data-repo="MarkWrite">v4.8.0</span>
               <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/MarkWrite/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_short">前往下载</a>
             </div>
           </div>
 
-          <div class="download-row">
+          <div class="download-row" data-app="activitylogger">
             <div class="dl-app">
               <img src="assets/icons/activitylogger.png" alt="素时账本图标" />
               <div>
@@ -1531,9 +1711,9 @@
                 <span>macOS 14+ · 原生 Swift</span>
               </div>
             </div>
-            <div class="dl-summary" data-i18n="dl_al">不联网的时间账本、每日专注目标、素瓷明信片与脱敏温和周复盘</div>
+            <div class="dl-summary" data-i18n="dl_al">默认免权限专注账本、黄金心流时段发现与 4 张素瓷复盘明信片</div>
             <div class="dl-action">
-              <span class="version-tag" data-repo="ActivityLogger">v3.4.0</span>
+              <span class="version-tag" data-repo="ActivityLogger">v3.5.0</span>
               <a class="btn btn-quiet btn-sm" href="https://github.com/wangLinWuYing/ActivityLogger/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download_short">前往下载</a>
             </div>
           </div>
@@ -1543,6 +1723,17 @@
           <div>
             <h3 data-i18n="tip1_t">首次打开遇到系统提示怎么办？</h3>
             <p data-i18n="tip1_d">因为是个人免费开源软件、暂未购置商业证书，首次双击可能提示「无法验证开发者」。打开「应用程序」文件夹，右键点击应用图标 → 选择「打开」确认一次即可，以后都能直接双击使用。</p>
+            <svg class="gatekeeper-svg" viewBox="0 0 340 86" fill="none" role="img" aria-label="两步首次打开示意：在应用程序中右键应用图标，点击菜单里的打开">
+              <rect x="8" y="10" width="144" height="66" rx="10" fill="var(--surface)" stroke="var(--hairline-strong)"/>
+              <text x="20" y="32" fill="var(--ink)" font-size="11" font-weight="600">1. 右键应用图标</text>
+              <text x="20" y="50" fill="var(--ink-2)" font-size="10">在「应用程序」中找到它</text>
+              <text x="20" y="65" fill="var(--ink-3)" font-size="9.5">按住 Control 点击或双指轻点</text>
+              <path d="M160 43h16m-5-5 5 5-5 5" stroke="var(--glaze-mw)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="184" y="10" width="148" height="66" rx="10" fill="var(--surface)" stroke="var(--hairline-strong)"/>
+              <text x="196" y="32" fill="var(--ink)" font-size="11" font-weight="600">2. 选择「打开」一次</text>
+              <text x="196" y="50" fill="var(--ink-2)" font-size="10">在弹窗里再点一次「打开」</text>
+              <text x="196" y="65" fill="var(--glaze-al)" font-size="9.5">之后每次直接双击就能用</text>
+            </svg>
           </div>
           <div>
             <h3 data-i18n="tip2_t">找不到下载或想提建议？</h3>
@@ -1575,7 +1766,7 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       <div class="footer-links">
         <a href="https://github.com/wangLinWuYing/SuSuite" target="_blank" rel="noopener">总览仓库</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/DESIGN.md" target="_blank" rel="noopener">设计规范</a>
-        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2.1</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2.2</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私白皮书</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/SHOWCASE.md" target="_blank" rel="noopener">真实案例馆</a>
         <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener">GitHub 主页</a>
@@ -1661,11 +1852,17 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         pr4_d: "在任意一款里切换浅色、深色或跟随系统，其余几款会一起换装，同时各自保留青金、琥珀、朱砂、松烟与靛青点缀。",
         dl_heading: "按需挑选，免费下载",
         dl_sub: "挑你最需要的一款开始，把下载好的应用拖进「应用程序」文件夹就能用。",
-        dl_wb: "按项目收拢文件夹、资料、窗口布局与七日作品集",
-        dl_cs: "剪贴板列表/卡片流、截图识字、编号打码美化与常用信息卡",
-        dl_ct: "贴边日程待办、农历节气「休/班」、四档氛围音与素瓷日签小组件",
-        dl_mw: "本地长文写书、资料卡与时光机、公众号排版、小红书切图与四色封面 EPUB",
-        dl_al: "不联网的时间账本、每日专注目标、素瓷明信片与脱敏温和周复盘",
+        dl_wb: "按项目收拢文件夹、窗口布局、七日作品集与群聊纯文本周报",
+        dl_cs: "剪贴历史、自动识别隐私一键打码、多图拼长图与 3:4 / 2.35:1 套壳",
+        dl_ct: "贴边日程、农历「休/班」、一键发约会空档、护盾入会与群聊直贴日报",
+        dl_mw: "本地写书、四色公众号排版、成稿一键修复、离线听稿、金句签与藏书票",
+        dl_al: "默认免权限专注账本、黄金心流时段发现与 4 张素瓷复盘明信片",
+        role_all: "1 + 4 完整桌面",
+        role_writer: "长文写作者（3 款）",
+        role_office: "多项目上班族（4 款）",
+        role_note_all: "五款协同覆盖项目整理、剪贴截图、日程专注、长文出版与时间复盘。",
+        role_note_writer: "推荐组合：墨写 MarkWrite + ClipStack + 素时账本（写稿、素材灵感卡、出图出书与黄金写作时段）。",
+        role_note_office: "推荐组合：素序工作台 + CalendarTodo + ClipStack + 素时账本（切项目、约会发空档、护盾入会与群聊直贴周报）。",
         btn_download_short: "前往下载",
         tip1_t: "首次打开遇到系统提示怎么办？",
         tip1_d: "因为是个人免费开源软件、暂未购置商业证书，首次双击可能提示「无法验证开发者」。打开「应用程序」文件夹，右键点击应用图标 → 选择「打开」确认一次即可，以后都能直接双击使用。",
@@ -1751,11 +1948,17 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         pr4_d: "Switch Light, Dark, or System once and the whole suite follows while keeping each app's mineral glaze accent.",
         dl_heading: "Pick what you need, download free",
         dl_sub: "Start with one app or try the full 1 + 4 suite. Drag the app into Applications and open.",
-        dl_wb: "Projects, cross-folder assets, window layouts, and seven-day portfolios",
-        dl_cs: "List/card-grid clipboard, offline OCR, numbered screenshot redaction & info cards",
-        dl_ct: "Edge schedule, lunar/solar terms, 4 soundscapes & porcelain daily-card widgets",
-        dl_mw: "Long-form writing, creator cards, time-machine, carousel PNGs & 4-glaze EPUB",
-        dl_al: "Offline time ledger, daily focus bar, porcelain postcards & opt-in reflections",
+        dl_wb: "Projects, window layouts, seven-day portfolios & plain-chat weekly reports",
+        dl_cs: "Clipboard history, offline auto-privacy mosaic, multi-image stitch & 3:4 framing",
+        dl_ct: "Edge schedule, lunar badges, 3-day free-slot copy, meeting shield & chat report",
+        dl_mw: "Long-form books, 4-glaze WeChat copy, auto-fix, offline speech & Ex Libris",
+        dl_al: "Zero-permission focus ledger, golden flow hours & 4-card porcelain review",
+        role_all: "Full 1 + 4 Suite",
+        role_writer: "Long-Form Writers (3)",
+        role_office: "Multi-Project Pros (4)",
+        role_note_all: "All five apps covering projects, screenshots, calendar focus, long-form publishing & time rhythm.",
+        role_note_writer: "Recommended: MarkWrite + ClipStack + ActivityLogger for drafting, inspiration cards, book export & flow hours.",
+        role_note_office: "Recommended: Workbench + CalendarTodo + ClipStack + ActivityLogger for context resume, free slots, shield-join & weekly wraps.",
         btn_download_short: "Download",
         tip1_t: "First-time macOS prompt?",
         tip1_d: "Because these apps are free open-source builds without a commercial certificate, right-click the app in Applications and choose Open once. After that, double-click opens normally.",
@@ -1893,6 +2096,64 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       });
     }
 
+    const theaterScenes = [
+      {
+        time: { zh: "09:00 · 素序桌面", en: "09:00 · SuSuite Desktop" },
+        badge: { zh: "素时账本 · 专注记录中", en: "ActivityLogger · Tracking" },
+        mainDot: "var(--glaze-wb)",
+        mainTitle: { zh: "素序工作台 · 「下一站」车票", en: "Workbench · Next-Stop Ticket" },
+        mainBody: { zh: "补开 2 个缺失窗口，自动定位到《潮汐邮局》书稿文件夹。", en: "Reopens 2 missing windows and opens the draft folder." },
+        edgeDot: "var(--glaze-ct)",
+        edgeTitle: { zh: "CalendarTodo 贴边", en: "CalendarTodo Edge" },
+        edgeBody: { zh: "今日 3 项待办 · 10:30 评审会", en: "3 todos today · 10:30 Review" },
+        pill: { zh: "窗口布局恢复完成 · 3 秒回到昨天现场", en: "Workspace restored in 3 seconds" }
+      },
+      {
+        time: { zh: "10:30 · 护盾入会", en: "10:30 · Shield Join" },
+        badge: { zh: "ClipStack · 隐身护盾已开启", en: "ClipStack · Incognito Shield" },
+        mainDot: "var(--glaze-ct)",
+        mainTitle: { zh: "屏幕共享中 · 无弹窗干扰", en: "Screen Sharing · Protected" },
+        mainBody: { zh: "点「护盾入会」后，边缘侧栏暂时屏蔽、剪贴板自动暂停记录。", en: "Edge hover muted and clipboard recording paused." },
+        edgeDot: "var(--glaze-cs)",
+        edgeTitle: { zh: "隐私护盾状态", en: "Privacy Shield" },
+        edgeBody: { zh: "会议结束自动恢复 · 零社死风险", en: "Auto-resumes after meeting" },
+        pill: { zh: "纯本机广播 · 绝不泄露私密剪贴板", en: "Local signal · Zero leak" }
+      },
+      {
+        time: { zh: "14:20 · 收集灵感", en: "14:20 · Capture" },
+        badge: { zh: "ClipStack → 墨写资料卡", en: "ClipStack → MarkWrite Card" },
+        mainDot: "var(--glaze-mw)",
+        mainTitle: { zh: "墨写 MarkWrite · 资料卡侧栏", en: "MarkWrite · Creator Cards" },
+        mainBody: { zh: "网页摘录存为「灵感」卡，截图自动落盘至 assets/ 并带 OCR 引文。", en: "Quote saved as Inspiration card; screenshot stored in assets/." },
+        edgeDot: "var(--glaze-cs)",
+        edgeTitle: { zh: "ClipStack 截图编辑", en: "ClipStack Editor" },
+        edgeBody: { zh: "已自动打码 2 处手机号 · 3:4 套壳完成", en: "2 phones auto-redacted · 3:4 framed" },
+        pill: { zh: "保险箱与阅后即焚条目永不外发", en: "Vault entries never leave" }
+      },
+      {
+        time: { zh: "16:00 · 黄金心流", en: "16:00 · Flow Hours" },
+        badge: { zh: "细雨白噪音 · 25:00 专注", en: "Rain Ambience · 25:00 Focus" },
+        mainDot: "var(--glaze-mw)",
+        mainTitle: { zh: "墨写 · 无干扰专注模式", en: "MarkWrite · Focus Mode" },
+        mainBody: { zh: "暖白素瓷纸底配思源宋体，离线听稿校对完最后一节。", en: "Porcelain paper backdrop with offline speech proofread." },
+        edgeDot: "var(--glaze-al)",
+        edgeTitle: { zh: "素时账本 · 黄金时段", en: "ActivityLogger · Flow" },
+        edgeBody: { zh: "自动记入 25 分钟 · 黄金时段 15:00–17:00", en: "Logged 25m · Peak 15:00–17:00" },
+        pill: { zh: "钥匙串本地加密 · 仅记项目与时长", en: "Keychain encrypted · Local only" }
+      },
+      {
+        time: { zh: "周五 17:45 · 收工周报", en: "Fri 17:45 · Weekly Wrap" },
+        badge: { zh: "群聊纯文本 + 素瓷明信片", en: "Chat Text + Postcards" },
+        mainDot: "var(--glaze-wb)",
+        mainTitle: { zh: "素序工作台 · 七日作品集", en: "Workbench · 7-Day Folio" },
+        mainBody: { zh: "一键复制微信/飞书直贴纯文本周报，或送墨写导出 PDF 交接。", en: "Copy clean chat summary or send to MarkWrite for PDF." },
+        edgeDot: "var(--glaze-ct)",
+        edgeTitle: { zh: "CalendarTodo 收尾", en: "CalendarTodo Wrap" },
+        edgeBody: { zh: "余项一键移明早 9:00 · 安心下班", en: "Remaining moved to 9:00 AM" },
+        pill: { zh: "不靠周五晚上硬憋 · 整周产出清晰可见", en: "Calm weekly wrap in one click" }
+      }
+    ];
+
     function renderMomentDetail() {
       const m = dayMoments[currentMoment];
       document.getElementById("flowSrcIcon").src = m.src.icon;
@@ -1904,7 +2165,65 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       document.getElementById("flowDstDesc").textContent = m.dst.desc[currentLang];
       document.getElementById("flowOutcome").textContent = m.outcome[currentLang];
       document.getElementById("flowPrivacy").textContent = m.privacy[currentLang];
+
+      const sc = theaterScenes[currentMoment];
+      if (sc) {
+        document.getElementById("theaterTime").textContent = sc.time[currentLang];
+        document.getElementById("theaterBadge").textContent = sc.badge[currentLang];
+        document.getElementById("theaterMainDot").style.background = sc.mainDot;
+        document.getElementById("theaterMainTitle").textContent = sc.mainTitle[currentLang];
+        document.getElementById("theaterMainBody").textContent = sc.mainBody[currentLang];
+        document.getElementById("theaterEdgeDot").style.background = sc.edgeDot;
+        document.getElementById("theaterEdgeTitle").textContent = sc.edgeTitle[currentLang];
+        document.getElementById("theaterEdgeBody").textContent = sc.edgeBody[currentLang];
+        document.getElementById("theaterPill").textContent = sc.pill[currentLang];
+      }
     }
+
+    const rolePresets = {
+      all: {
+        apps: ["workbench", "clipstack", "calendartodo", "markwrite", "activitylogger"],
+        brew: "brew tap wangLinWuYing/tap\nbrew install --cask wangLinWuYing/tap/personal-workbench\nbrew install --cask wangLinWuYing/tap/clipstack\nbrew install --cask wangLinWuYing/tap/calendartodo\nbrew install --cask wangLinWuYing/tap/markwrite\nbrew install --cask wangLinWuYing/tap/activitylogger"
+      },
+      writer: {
+        apps: ["markwrite", "clipstack", "activitylogger"],
+        brew: "brew tap wangLinWuYing/tap\nbrew install --cask wangLinWuYing/tap/markwrite\nbrew install --cask wangLinWuYing/tap/clipstack\nbrew install --cask wangLinWuYing/tap/activitylogger"
+      },
+      office: {
+        apps: ["workbench", "calendartodo", "clipstack", "activitylogger"],
+        brew: "brew tap wangLinWuYing/tap\nbrew install --cask wangLinWuYing/tap/personal-workbench\nbrew install --cask wangLinWuYing/tap/calendartodo\nbrew install --cask wangLinWuYing/tap/clipstack\nbrew install --cask wangLinWuYing/tap/activitylogger"
+      }
+    };
+    let activeRole = "all";
+
+    function applyRoleFilter() {
+      const preset = rolePresets[activeRole] || rolePresets.all;
+      document.querySelectorAll(".role-btn").forEach((btn) => {
+        const on = btn.getAttribute("data-role") === activeRole;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".download-row[data-app]").forEach((row) => {
+        const app = row.getAttribute("data-app");
+        const hit = preset.apps.includes(app);
+        row.classList.toggle("dimmed", activeRole !== "all" && !hit);
+        row.classList.toggle("recommended", activeRole !== "all" && hit);
+      });
+      const noteEl = document.getElementById("roleNote");
+      if (noteEl) {
+        const key = "role_note_" + activeRole;
+        if (i18n[currentLang][key]) noteEl.textContent = i18n[currentLang][key];
+      }
+      const brewEl = document.getElementById("brewCode");
+      if (brewEl) brewEl.textContent = preset.brew;
+    }
+
+    document.querySelectorAll(".role-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRole = btn.getAttribute("data-role");
+        applyRoleFilter();
+      });
+    });
 
     function applyLang() {
       document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
@@ -1921,6 +2240,7 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
       updateTheme();
       renderMoments();
       renderMomentDetail();
+      applyRoleFilter();
     }
 
     document.querySelectorAll(".dock-item").forEach((btn) => {

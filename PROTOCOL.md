@@ -1,4 +1,4 @@
-# 素序 · SuSuite 跨应用本地联动协议规范（v2.1）
+# 素序 · SuSuite 跨应用本地联动协议规范（v2.2）
 
 本规范定义「素序 · SuSuite（1 + 4）」旗下 **素序工作台（Personal Workbench）** 与 **ClipStack、CalendarTodo、MarkWrite、ActivityLogger** 五款本地应用之间的轻量本地通信契约。所有通道均基于系统原生本地能力实现，**零云端依赖、零隐私上传、零额外后台常驻守护进程**。
 
@@ -55,6 +55,7 @@
 | --- | --- | --- |
 | `markwrite://open?path=<absPath>&line=<N>` | 在墨写中打开指定 Markdown 文件或目录（可选定位行号） | `path`（支持 `~` 展开），`line`（可选，1-based） |
 | `markwrite://append?text=<content>&image=<absPath>&file=<absPath>&source=<app>` | 向指定文件或当前工作区 `素材收集.md` 追加带时间戳的素材块并打开；传 `image` 时自动落盘至 `assets/` | `text` 与 `image` 至少提供一个；`file`、`source` 可选 |
+| `markwrite://card?kind=<类型>&title=<标题>&body=<内容>` | 直接将外部摘录存为墨写侧栏「创作者资料卡」（人物 / 设定 / 灵感），不污染正文目录（v2.2 新增） | `kind`（默认 `灵感`）、`title`、`body` |
 | `markwrite://focus?enabled=1` | 切换当前活动窗口的专注模式 | `enabled`（`1`/`true` 或 `0`/`false`，省略则切换） |
 
 ### 1.5 `activitylogger://`
@@ -75,7 +76,7 @@
 | `com.wanglinwuying.suite.project.activated` | **素序工作台**（v2 新增） | ActivityLogger（自动关联当前项目标签）<br/>ClipStack（可选高亮同名信息卡分组） | `projectId: String`, `projectName: String`, `rootPath: String`, `source: "PersonalWorkbench"` |
 | `com.wanglinwuying.suite.focus.started` | CalendarTodo | MarkWrite（可选进入专注模式）<br/>ClipStack（可选静音暂停） | `project: String`, `minutes: Int`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.focus.ended` | CalendarTodo | ActivityLogger（将已完成专注段记入项目时间账本）<br/>MarkWrite（可选退出联动专注） | `project: String`, `elapsedSeconds: Int`, `completed: Bool`, `source: "CalendarTodo"` |
-| `com.wanglinwuying.suite.meeting.starting` | CalendarTodo | ClipStack（自动开启隐身暂停，防止共享屏幕暴露剪贴板） | `title: String`, `minutesUntilStart: Int`, `durationMinutes: Int`, `source: "CalendarTodo"` |
+| `com.wanglinwuying.suite.meeting.starting` | CalendarTodo（支持「护盾入会」一键触发） | ClipStack（自动开启隐身暂停，防止共享屏幕暴露剪贴板）；CalendarTodo 本身同步在会议期间临时屏蔽边缘滑出 | `title: String`, `minutesUntilStart: Int`, `durationMinutes: Int`, `source: "CalendarTodo"` |
 | `com.wanglinwuying.suite.writing.milestone` | MarkWrite | ActivityLogger（记一笔脱敏写作里程碑，不含正文） | `project: String`, `wordsDelta: Int`, `totalWords: Int`, `minutes: Int`, `source: "MarkWrite"` |
 | `com.wanglinwuying.suite.appearance.changed` | 任意一款应用 | 其余兄弟应用（开启「跟随生态切换浅色 / 深色」后同步明暗外观，各自保留专属矿物釉主色） | `mode: "system" \| "light" \| "dark"`, `source: String` |
 | `com.wanglinwuying.suite.preset.applied` | 任意一款应用（v2.1 新增） | 其余兄弟应用（按套餐一键同步跨应用联动开关：`writer` / `office` / `quiet`） | `mode: "writer" \| "office" \| "quiet"`, `source: String` |
