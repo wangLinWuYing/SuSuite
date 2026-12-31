@@ -923,6 +923,114 @@
       .stage-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
 
+    /* Interactive Playground (Wave 7) */
+    .play-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: start;
+      background: var(--elevated);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .play-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .play-tab {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .play-tab.active {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+    .play-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .play-field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .play-field input, .play-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .play-field textarea { min-height: 128px; resize: vertical; }
+    .glaze-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .glaze-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .glaze-chip.active { background: var(--glaze-mw); color: #fff; border-color: var(--glaze-mw); }
+    .play-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 400px;
+    }
+    .play-canvas {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .widget-mock {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(27,28,30,0.10);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .widget-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .widget-date { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .widget-lunar { font-size: 13px; opacity: 0.72; margin-bottom: 10px; }
+    .widget-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .widget-todos { display: flex; flex-direction: column; gap: 8px; }
+    .widget-todo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(127,127,127,0.08);
+    }
+    .widget-todo.done span { text-decoration: line-through; opacity: 0.55; }
+    @media (max-width: 820px) {
+      .play-shell { grid-template-columns: 1fr; padding: 18px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -947,6 +1055,7 @@
         <a href="#workbench" data-i18n="nav_workbench">素序工作台</a>
         <a href="#companions" data-i18n="nav_companions">四款轻助手</a>
         <a href="#dayflow" data-i18n="nav_dayflow">日常联动</a>
+        <a href="#playground" data-i18n="nav_play">在线试玩</a>
         <a href="#download" data-i18n="nav_download">免费下载</a>
       </nav>
 
@@ -1276,6 +1385,73 @@
       </div>
     </section>
 
+    <!-- Interactive Playground -->
+    <section id="playground" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="play_heading">不用下载，先在这里试一下</h2>
+          <p data-i18n="play_sub">
+            纯浏览器本地渲染，不上传任何输入文字。切一款矿物釉色，感受墨写 3:4 卡片和「素瓷日签」桌面小组件的真实质感。
+          </p>
+        </div>
+
+        <div class="play-shell">
+          <div>
+            <div class="play-tabs" role="tablist" aria-label="选择在线体验项目">
+              <button class="play-tab active" type="button" data-play-mode="card" role="tab" aria-selected="true" data-i18n="play_tab_card">墨写 · 3:4 素瓷卡片</button>
+              <button class="play-tab" type="button" data-play-mode="widget" role="tab" aria-selected="false" data-i18n="play_tab_widget">CalendarTodo · 素瓷日签</button>
+            </div>
+
+            <div class="glaze-row" aria-label="选择矿物釉色">
+              <button class="glaze-chip active" type="button" data-glaze="porcelain">素瓷</button>
+              <button class="glaze-chip" type="button" data-glaze="ink">墨砚</button>
+              <button class="glaze-chip" type="button" data-glaze="lake">山湖</button>
+              <button class="glaze-chip" type="button" data-glaze="persimmon">暖柿</button>
+            </div>
+
+            <div id="playCardControls">
+              <div class="play-field">
+                <label for="playTitle">标题</label>
+                <input id="playTitle" type="text" value="草稿纸上的夏天" maxlength="32" />
+              </div>
+              <div class="play-field">
+                <label for="playBody">正文段落（实时排入 3:4 卡片）</label>
+                <textarea id="playBody">老槐树下的晚风把草稿纸吹得哗哗作响，窗边的橘子汽水冒着细密的气泡。
+
+写长文不需要昂贵的订阅，也不必把草稿交到云端。打开本地文件夹，把每一章安安静静写完，再一键出图或成书。</textarea>
+              </div>
+              <button class="btn btn-primary btn-sm" id="downloadCardBtn" type="button">下载 1080×1440 高清 PNG</button>
+            </div>
+
+            <div id="playWidgetControls" hidden>
+              <div class="play-field">
+                <label for="playCountdownName">自定义倒数日名称</label>
+                <input id="playCountdownName" type="text" value="春节假期" maxlength="16" />
+              </div>
+              <div class="play-field">
+                <label for="playCountdownDays">距离天数</label>
+                <input id="playCountdownDays" type="number" value="28" min="0" max="365" />
+              </div>
+              <p style="font-size: 13px; color: var(--ink-2); margin: 0;">点击右侧待办条目，直接体验桌面小组件交互勾选。</p>
+            </div>
+          </div>
+
+          <div class="play-stage">
+            <canvas id="cardCanvas" class="play-canvas" width="1080" height="1440" aria-label="墨写素瓷 3:4 卡片实时预览"></canvas>
+            <div id="widgetPreview" class="widget-mock" hidden>
+              <div class="widget-head">
+                <div class="widget-date"><span class="dot" id="widgetDot" style="background: var(--glaze-ct);"></span><span id="widgetDateStr">1月1日</span></div>
+                <span id="widgetProgress" style="font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;">1/3</span>
+              </div>
+              <div class="widget-lunar" id="widgetLunarStr">农历 · 素瓷日签</div>
+              <div class="widget-pill" id="widgetCountdownPill">距春节假期 28 天</div>
+              <div class="widget-todos" id="widgetTodos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Download & Gentle Install -->
     <section id="download" class="block">
       <div class="wrap">
@@ -1400,6 +1576,8 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         <a href="https://github.com/wangLinWuYing/SuSuite" target="_blank" rel="noopener">总览仓库</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/DESIGN.md" target="_blank" rel="noopener">设计规范</a>
         <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">联动协议 v2.1</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私白皮书</a>
+        <a href="https://github.com/wangLinWuYing/SuSuite/blob/main/SHOWCASE.md" target="_blank" rel="noopener">真实案例馆</a>
         <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener">GitHub 主页</a>
       </div>
     </div>
@@ -1414,6 +1592,7 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         nav_workbench: "素序工作台",
         nav_companions: "四款轻助手",
         nav_dayflow: "日常联动",
+        nav_play: "在线试玩",
         nav_download: "免费下载",
         hero_title: "把电脑理顺，<br />静下心做事。",
         hero_lead: "素序是一套开源、永久免费的本地效率应用：1 个收拢项目与窗口的工作台，搭配 4 款顺手的 macOS 小工具。不强制登录，不上传文件，按需单装或合用。",
@@ -1464,6 +1643,10 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         al_b2: "任意日/周/月/年周期一键导出 1080×1350 素瓷专注明信片 PNG",
         al_b3: "可选本机 Ollama / DeepSeek / Kimi 脱敏温和周复盘，支持一键加密备份至 iCloud 素序目录",
         btn_download_app: "下载安装包",
+        play_heading: "不用下载，先在这里试一下",
+        play_sub: "纯浏览器本地渲染，不上传任何输入文字。切一款矿物釉色，感受墨写 3:4 卡片和「素瓷日签」桌面小组件的真实质感。",
+        play_tab_card: "墨写 · 3:4 素瓷卡片",
+        play_tab_widget: "CalendarTodo · 素瓷日签",
         day_heading: "装在一起时，一天是这样串起来的",
         day_sub: "没有复杂的配置，也不需要额外装后台管家。所有配合都在本机悄悄完成，每项联动都能随时开关。",
         mani_heading: "克制，是每天都要用的软件最好的脾气",
@@ -1499,6 +1682,7 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         nav_workbench: "Workbench",
         nav_companions: "Four Companions",
         nav_dayflow: "Daily Flow",
+        nav_play: "Try Live",
         nav_download: "Download",
         hero_title: "Tidy your desktop.<br />Stay with the work.",
         hero_lead: "SuSuite is a free, open-source local productivity family: one project workbench paired with four focused native macOS apps. No accounts, no cloud lock-in—install one or use them together.",
@@ -1549,6 +1733,10 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
         al_b2: "Export 1080×1350 porcelain focus postcards for any day, week, month, or year",
         al_b3: "Optional desensitized weekly reflection via Ollama/DeepSeek/Kimi and iCloud encrypted backups",
         btn_download_app: "Download",
+        play_heading: "Try the craft right here, no download needed",
+        play_sub: "Rendered 100% locally in your browser—nothing is sent to any server. Switch mineral glazes to preview MarkWrite 3:4 cards and CalendarTodo daily-card widgets.",
+        play_tab_card: "MarkWrite · 3:4 Porcelain Card",
+        play_tab_widget: "CalendarTodo · Daily-Card Widget",
         day_heading: "How the five apps connect through a normal day",
         day_sub: "No cloud bridge, no extra background daemon. Local handoffs stay silent until you turn them on.",
         mani_heading: "Calm tools respect your attention and your files",
@@ -1791,6 +1979,186 @@ brew install --cask wangLinWuYing/tap/activitylogger</pre>
 
     applyLang();
     hydrateLiveVersions();
+
+    // Interactive Playground Logic (Zero-Backend)
+    const glazePalettes = {
+      porcelain: { bg: "#F7F5F0", card: "rgba(255,255,255,0.86)", ink: "#1B1C1E", body: "#2E3034", accent: "#C83C2E", muted: "#6E7078", line: "rgba(27,28,30,0.10)" },
+      ink: { bg: "#15171B", card: "#22252A", ink: "#F3F1EC", body: "#DAD8D3", accent: "#DA5E4C", muted: "#A1A6B0", line: "rgba(243,241,236,0.14)" },
+      lake: { bg: "#EBF2F4", card: "rgba(255,255,255,0.88)", ink: "#1C2D38", body: "#314552", accent: "#2B5B78", muted: "#5C7382", line: "rgba(43,91,120,0.14)" },
+      persimmon: { bg: "#FAF1EA", card: "rgba(255,255,255,0.88)", ink: "#331F18", body: "#4B342B", accent: "#DF6B27", muted: "#825E4F", line: "rgba(223,107,39,0.16)" }
+    };
+    let activeGlaze = "porcelain";
+    let activePlayMode = "card";
+    const sampleWidgetTodos = [
+      { text: "整理本周重点与工作台车票", done: true },
+      { text: "在墨写完成第三章成稿体检", done: false },
+      { text: "开启 25 分钟细雨专注番茄钟", done: false }
+    ];
+
+    function wrapCJK(ctx, text, maxW) {
+      const lines = [];
+      for (const para of text.split(/\n/)) {
+        if (!para.trim()) { lines.push(""); continue; }
+        let line = "";
+        for (const ch of para) {
+          if (ctx.measureText(line + ch).width > maxW && line) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line += ch;
+          }
+        }
+        if (line) lines.push(line);
+      }
+      return lines;
+    }
+
+    function drawPlaygroundCard() {
+      const canvas = document.getElementById("cardCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const p = glazePalettes[activeGlaze];
+      const W = 1080, H = 1440, padX = 96;
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = p.card;
+      ctx.beginPath();
+      ctx.roundRect(44, 44, W - 88, H - 88, 28);
+      ctx.fill();
+      ctx.strokeStyle = p.line;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = p.accent;
+      ctx.fillRect(padX, 96, 62, 6);
+
+      const title = (document.getElementById("playTitle")?.value || "素序手记").trim();
+      const body = (document.getElementById("playBody")?.value || "").trim();
+      ctx.fillStyle = p.ink;
+      ctx.font = '600 54px "Songti SC", "Noto Serif SC", Georgia, serif';
+      const titleLines = wrapCJK(ctx, title, W - padX * 2).slice(0, 2);
+      let y = 178;
+      for (const tl of titleLines) {
+        ctx.fillText(tl, padX, y);
+        y += 70;
+      }
+
+      ctx.fillStyle = p.line;
+      ctx.fillRect(padX, y - 18, W - padX * 2, 2);
+      y += 46;
+
+      ctx.fillStyle = p.body;
+      ctx.font = '400 32px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      const bodyLines = wrapCJK(ctx, body, W - padX * 2);
+      for (const bl of bodyLines) {
+        if (y > H - 200) break;
+        if (bl === "") { y += 26; continue; }
+        ctx.fillText(bl, padX, y);
+        y += 54;
+      }
+
+      ctx.fillStyle = p.accent;
+      ctx.beginPath();
+      ctx.roundRect(padX, H - 126, 44, 44, 9);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '700 22px "Songti SC", serif';
+      ctx.textAlign = "center";
+      ctx.fillText("墨", padX + 22, H - 96);
+      ctx.textAlign = "left";
+      ctx.fillStyle = p.muted;
+      ctx.font = '500 22px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText("墨写 MarkWrite · 素序 SuSuite", padX + 58, H - 96);
+      ctx.textAlign = "right";
+      ctx.fillText("1 / 1", W - padX, H - 96);
+      ctx.textAlign = "left";
+    }
+
+    function renderPlaygroundWidget() {
+      const box = document.getElementById("widgetPreview");
+      if (!box) return;
+      const p = glazePalettes[activeGlaze];
+      box.style.background = p.bg;
+      box.style.color = p.ink;
+      box.style.borderColor = p.line;
+      const dot = document.getElementById("widgetDot");
+      if (dot) dot.style.background = p.accent;
+      const now = new Date();
+      document.getElementById("widgetDateStr").textContent = `${now.getMonth() + 1}月${now.getDate()}日`;
+      try {
+        const lunar = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { month: "long", day: "numeric" }).format(now);
+        document.getElementById("widgetLunarStr").textContent = `农历 ${lunar} · 素瓷日签`;
+      } catch (_) {
+        document.getElementById("widgetLunarStr").textContent = "素瓷日签";
+      }
+      const cdName = (document.getElementById("playCountdownName")?.value || "春节假期").trim();
+      const cdDays = Math.max(0, parseInt(document.getElementById("playCountdownDays")?.value || "0", 10) || 0);
+      const pill = document.getElementById("widgetCountdownPill");
+      pill.textContent = cdDays === 0 ? `今日 · ${cdName}` : `距${cdName} ${cdDays} 天`;
+      pill.style.color = p.accent;
+      pill.style.background = activeGlaze === "ink" ? "rgba(218,94,76,0.18)" : "rgba(223,107,39,0.12)";
+
+      const list = document.getElementById("widgetTodos");
+      list.innerHTML = "";
+      const doneCount = sampleWidgetTodos.filter((t) => t.done).length;
+      const prog = document.getElementById("widgetProgress");
+      prog.textContent = `${doneCount}/${sampleWidgetTodos.length}`;
+      prog.style.color = p.accent;
+      sampleWidgetTodos.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "widget-todo" + (item.done ? " done" : "");
+        row.innerHTML = `<strong style="color:${p.accent}">${item.done ? "●" : "○"}</strong><span>${item.text}</span>`;
+        row.onclick = () => {
+          item.done = !item.done;
+          renderPlaygroundWidget();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".play-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePlayMode = btn.getAttribute("data-play-mode");
+        document.querySelectorAll(".play-tab").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        const isCard = activePlayMode === "card";
+        document.getElementById("playCardControls").hidden = !isCard;
+        document.getElementById("cardCanvas").hidden = !isCard;
+        document.getElementById("playWidgetControls").hidden = isCard;
+        document.getElementById("widgetPreview").hidden = isCard;
+        if (isCard) drawPlaygroundCard(); else renderPlaygroundWidget();
+      });
+    });
+
+    document.querySelectorAll(".glaze-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeGlaze = chip.getAttribute("data-glaze");
+        document.querySelectorAll(".glaze-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        drawPlaygroundCard();
+        renderPlaygroundWidget();
+      });
+    });
+
+    ["playTitle", "playBody"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", drawPlaygroundCard);
+    });
+    ["playCountdownName", "playCountdownDays"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", renderPlaygroundWidget);
+    });
+    document.getElementById("downloadCardBtn")?.addEventListener("click", () => {
+      const canvas = document.getElementById("cardCanvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.download = "素序-墨写卡片试排.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+
+    drawPlaygroundCard();
+    renderPlaygroundWidget();
   </script>
 </body>
 </html>

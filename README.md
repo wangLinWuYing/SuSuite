@@ -60,3 +60,5 @@ brew install --cask wangLinWuYing/tap/activitylogger
 
 - [设计与文案规范（DESIGN.md）](DESIGN.md)
 - [跨应用本地联动协议 v2.1（PROTOCOL.md）](PROTOCOL.md)
+- [隐私与权限白皮书（PRIVACY.md）](PRIVACY.md)
+- [真实场景案例馆（SHOWCASE.md）](SHOWCASE.md)
